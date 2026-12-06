@@ -1,0 +1,629 @@
+const CARD_VERSION = "1.0.0";
+
+const TRANSLATIONS = {"af":{"title":"3D Astronomiese Sterrewag","sun":"Son","moon":"Maan","aurora":"Aurora-voorspelling","events":"Sterrekundige gebeure","elevation":"Hoogte","illumination":"Verlig","kp_index":"Kp Indeks","aurora_low":"Laag (stil)","aurora_moderate":"Matig (hoë breedtegrade)","aurora_high":"Hoog (middel breedtegrade)","aurora_storm":"Geomagnetiese storm!","today":"Vandag!","in_days_one":"in {days} dag","in_days_other":"oor {days} dae","reset_view":"Stel aansig terug","auto_rotate":"Draai","loading_3d":"Laai tans 3D-modelle...","webgl_error":"Three.js / WebGL nie beskikbaar nie. Installeer Shared Three.js Resource.","editor_title":"Kaart titel","editor_sun":"Son Entiteit","editor_moon":"Maan-entiteit (opsioneel)","editor_aurora":"Aurora / Kp-entiteit (opsioneel)","editor_kp_demo":"Demo Kp-indeks (0-9)","editor_rotate":"Outo-draai toneel","editor_events":"Wys astronomiese gebeure","phases":{"new_moon":"Nuwe Maan","waxing_crescent":"Waxing Crescent","first_quarter":"Eerste Kwartaal","waxing_gibbous":"Waxing Gibbous","full_moon":"Volmaan","waning_gibbous":"Afnemende Gibbous","last_quarter":"Laaste Kwartaal","waning_crescent":"Afnemende halfmaan"},"events_list":{"march_equinox":"Maart Equinox","june_solstice":"Junie-sonstilstand","september_equinox":"September Equinox","december_solstice":"Desember sonstilstand","quadrantids":"Kwadrantiede","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orioniede","leonids":"Leoniede","geminids":"Tweeling","ursids":"Ursids"}},"ar":{"title":"المرصد الفلكي ثلاثي الأبعاد","sun":"الشمس","moon":"القمر","aurora":"توقعات أورورا","events":"الأحداث الفلكية","elevation":"الارتفاع","illumination":"مضيئة","kp_index":"مؤشر كي بي","aurora_low":"منخفض (هادئ)","aurora_moderate":"معتدلة (خطوط العرض العالية)","aurora_high":"عالية (خطوط العرض الوسطى)","aurora_storm":"العاصفة الجيومغناطيسية!","today":"اليوم!","in_days_one":"في يوم واحد {days}","in_days_other":"في {days} يوما","reset_view":"إعادة ضبط العرض","auto_rotate":"تدوير","loading_3d":"جارٍ تحميل النماذج ثلاثية الأبعاد...","webgl_error":"Three.js / WebGL غير متوفر. تثبيت موارد Three.js المشتركة.","editor_title":"عنوان البطاقة","editor_sun":"كيان الشمس","editor_moon":"كيان القمر (اختياري)","editor_aurora":"كيان أورورا / Kp (اختياري)","editor_kp_demo":"مؤشر Kp التجريبي (0-9)","editor_rotate":"مشهد التدوير التلقائي","editor_events":"عرض الأحداث الفلكية","phases":{"new_moon":"القمر الجديد","waxing_crescent":"الهلال المصبح","first_quarter":"الربع الأول","waxing_gibbous":"الصبح جيبوس","full_moon":"اكتمال القمر","waning_gibbous":"يتضاءل جيبوس","last_quarter":"الربع الأخير","waning_crescent":"الهلال المتضاءل"},"events_list":{"march_equinox":"الاعتدال مارس","june_solstice":"الانقلاب يونيو","september_equinox":"الاعتدال سبتمبر","december_solstice":"الانقلاب ديسمبر","quadrantids":"رباعيات","lyrids":"القيثارات","eta_aquariids":"إيتا الدلويات","perseids":"البرشاويات","orionids":"أوريونيدس","leonids":"ليونيدز","geminids":"جيمينيدز","ursids":"Ursids"}},"bg":{"title":"3D астрономическа обсерватория","sun":"слънце","moon":"Луна","aurora":"Прогноза за сияние","events":"Астрономически събития","elevation":"надморска височина","illumination":"Осветен","kp_index":"Kp индекс","aurora_low":"Ниско (тихо)","aurora_moderate":"Умерен (високи географски ширини)","aurora_high":"Високи (средни географски ширини)","aurora_storm":"Геомагнитна буря!","today":"Днес!","in_days_one":"за {days} ден","in_days_other":"за {days} дни","reset_view":"Нулиране на изгледа","auto_rotate":"Завъртете","loading_3d":"Зареждат се 3D модели...","webgl_error":"Three.js / WebGL не е наличен. Инсталирайте споделен ресурс Three.js.","editor_title":"Заглавие на картата","editor_sun":"Слънчево образувание","editor_moon":"Лунен субект (по избор)","editor_aurora":"Aurora / Kp Entity (по избор)","editor_kp_demo":"Демо Kp индекс (0-9)","editor_rotate":"Автоматично завъртане на сцена","editor_events":"Показване на астрономически събития","phases":{"new_moon":"Новолуние","waxing_crescent":"Нарастващ полумесец","first_quarter":"Първа четвърт","waxing_gibbous":"Нарастващ Gibbous","full_moon":"Пълнолуние","waning_gibbous":"Намаляващ Гибъс","last_quarter":"Последна четвърт","waning_crescent":"Намаляващ полумесец"},"events_list":{"march_equinox":"Мартенско равноденствие","june_solstice":"Юнско слънцестоене","september_equinox":"Септемврийско равноденствие","december_solstice":"Декемврийско слънцестоене","quadrantids":"Квадрантиди","lyrids":"Лириди","eta_aquariids":"Ета Акварииди","perseids":"Персеиди","orionids":"Ориониди","leonids":"Леониди","geminids":"Джеминиди","ursids":"Урсиди"}},"bn":{"title":"3D অ্যাস্ট্রোনমিক্যাল অবজারভেটরি","sun":"সূর্য","moon":"চাঁদ","aurora":"অরোরা পূর্বাভাস","events":"জ্যোতির্বিদ্যা সংক্রান্ত ঘটনা","elevation":"উচ্চতা","illumination":"আলোকিত","kp_index":"কেপি সূচক","aurora_low":"নিম্ন (শান্ত)","aurora_moderate":"মাঝারি (উচ্চ অক্ষাংশ)","aurora_high":"উচ্চ (মধ্য অক্ষাংশ)","aurora_storm":"ভূ-চৌম্বকীয় ঝড়!","today":"আজকে !","in_days_one":"{days} দিনের মধ্যে","in_days_other":"{days} দিনের মধ্যে","reset_view":"ভিউ রিসেট করুন","auto_rotate":"ঘোরান","loading_3d":"3D মডেল লোড হচ্ছে...","webgl_error":"Three.js/ WebGL অনুপলব্ধ৷ শেয়ার্ড Three.js রিসোর্স ইনস্টল করুন।","editor_title":"কার্ডের শিরোনাম","editor_sun":"সূর্য সত্তা","editor_moon":"চাঁদ সত্তা (ঐচ্ছিক)","editor_aurora":"অরোরা / কেপি সত্তা (ঐচ্ছিক)","editor_kp_demo":"ডেমো কেপি সূচক (0-9)","editor_rotate":"স্বতঃ-ঘোরান দৃশ্য","editor_events":"জ্যোতির্বিদ্যা সংক্রান্ত ঘটনা দেখান","phases":{"new_moon":"অমাবস্যা","waxing_crescent":"ওয়াক্সিং ক্রিসেন্ট","first_quarter":"প্রথম কোয়ার্টার","waxing_gibbous":"Waxing Gibbous","full_moon":"পূর্ণিমা","waning_gibbous":"ওয়েনিং গিবস","last_quarter":"শেষ কোয়ার্টার","waning_crescent":"ক্ষয়প্রাপ্ত ক্রিসেন্ট"},"events_list":{"march_equinox":"মার্চ বিষুব","june_solstice":"জুন অয়নকাল","september_equinox":"সেপ্টেম্বর বিষুব","december_solstice":"ডিসেম্বর অয়নকাল","quadrantids":"চতুর্ভুজ","lyrids":"লিরিডস","eta_aquariids":"Eta Aquariids","perseids":"পারসিডস","orionids":"অরিওনিডস","leonids":"লিওনিডস","geminids":"জেমিনিডস","ursids":"উরসিডস"}},"ca":{"title":"Observatori Astronòmic 3D","sun":"Sol","moon":"Lluna","aurora":"Previsió Aurora","events":"Esdeveniments Astronòmics","elevation":"Elevació","illumination":"Il·luminat","kp_index":"Índex Kp","aurora_low":"Baixa (tranquil·la)","aurora_moderate":"Moderat (latituds altes)","aurora_high":"Alt (latituds mitjanes)","aurora_storm":"Tempesta geomagnètica!","today":"Avui!","in_days_one":"en {days} dia","in_days_other":"en {days} dies","reset_view":"Restableix la vista","auto_rotate":"Gira","loading_3d":"S'estan carregant models 3D...","webgl_error":"Three.js/WebGL no disponible. Instal·leu el recurs compartit de Three.js.","editor_title":"Títol de la targeta","editor_sun":"Entitat Sun","editor_moon":"Entitat de la Lluna (opcional)","editor_aurora":"Aurora/Entitat Kp (opcional)","editor_kp_demo":"Índex Kp de demostració (0-9)","editor_rotate":"Escena de rotació automàtica","editor_events":"Mostra esdeveniments astronòmics","phases":{"new_moon":"Lluna nova","waxing_crescent":"Creixent Creixent","first_quarter":"Primer trimestre","waxing_gibbous":"Gibosa creixent","full_moon":"Lluna plena","waning_gibbous":"Gibós minvant","last_quarter":"Últim trimestre","waning_crescent":"Creixent minvant"},"events_list":{"march_equinox":"Equinocci de març","june_solstice":"Solstici de juny","september_equinox":"Equinocci de setembre","december_solstice":"Solstici de desembre","quadrantids":"Quadràntids","lyrids":"Lírids","eta_aquariids":"Eta Aquariids","perseids":"Perseides","orionids":"Oriònides","leonids":"Leònides","geminids":"Gemínides","ursids":"Ursids"}},"cs":{"title":"3D astronomická observatoř","sun":"Slunce","moon":"Měsíc","aurora":"Předpověď polární záře","events":"Astronomické události","elevation":"Nadmořská výška","illumination":"Osvětlené","kp_index":"Kp index","aurora_low":"Nízká (tichá)","aurora_moderate":"Střední (vysoké zeměpisné šířky)","aurora_high":"Vysoká (střední zeměpisné šířky)","aurora_storm":"Geomagnetická bouře!","today":"Dnes!","in_days_one":"za {days} den","in_days_other":"za {days} dní","reset_view":"Obnovit zobrazení","auto_rotate":"Otočit","loading_3d":"Načítání 3D modelů...","webgl_error":"Three.js / WebGL není k dispozici. Nainstalujte sdílený prostředek Three.js.","editor_title":"Název karty","editor_sun":"Sluneční entita","editor_moon":"Entita Měsíce (volitelné)","editor_aurora":"Aurora / entita Kp (volitelné)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Automaticky otočit scénu","editor_events":"Zobrazit astronomické události","phases":{"new_moon":"Nový měsíc","waxing_crescent":"Dorůstající půlměsíc","first_quarter":"První čtvrtletí","waxing_gibbous":"Voskování Gibbous","full_moon":"Úplněk","waning_gibbous":"Ubývající Gibbous","last_quarter":"Poslední čtvrtletí","waning_crescent":"Ubývající půlměsíc"},"events_list":{"march_equinox":"Březnová rovnodennost","june_solstice":"Červnový slunovrat","september_equinox":"Září rovnodennost","december_solstice":"Prosincový slunovrat","quadrantids":"Kvadrantidy","lyrids":"Lyridy","eta_aquariids":"Eta Aquariids","perseids":"Perseidy","orionids":"Orionidy","leonids":"Leonidy","geminids":"Geminidy","ursids":"Ursidy"}},"cy":{"title":"Arsyllfa Seryddol 3D","sun":"Haul","moon":"Lleuad","aurora":"Rhagolwg Aurora","events":"Digwyddiadau Seryddol","elevation":"Uchder","illumination":"Goleuedig","kp_index":"Mynegai Kp","aurora_low":"Isel (Tawel)","aurora_moderate":"Cymedrol (Lredredau Uchel)","aurora_high":"Uchel ( Lledred canol)","aurora_storm":"Storm Geomagnetig!","today":"Heddiw!","in_days_one":"mewn {days} diwrnod","in_days_other":"mewn {days} diwrnod","reset_view":"Ailosod View","auto_rotate":"Cylchdroi","loading_3d":"Wrthi'n llwytho modelau 3D...","webgl_error":"Three.js / WebGL ddim ar gael. Gosod Adnodd Shared Three.js.","editor_title":"Teitl y Cerdyn","editor_sun":"Endid Haul","editor_moon":"Endid lleuad (dewisol)","editor_aurora":"Endid Aurora / Kp (dewisol)","editor_kp_demo":"Mynegai Kp Demo (0-9)","editor_rotate":"Awto-Cylchdroi Golygfa","editor_events":"Dangos Digwyddiadau Seryddol","phases":{"new_moon":"Lleuad Newydd","waxing_crescent":"Cilgant Cwyr","first_quarter":"Chwarter Cyntaf","waxing_gibbous":"Waxing Gibbous","full_moon":"Lleuad Llawn","waning_gibbous":"Gwanu Gibbous","last_quarter":"Chwarter diweddaf","waning_crescent":"Cilgant Waning"},"events_list":{"march_equinox":"Cyhydnos Mawrth","june_solstice":"Heuldro Mehefin","september_equinox":"Cyhydnos Medi","december_solstice":"Heuldro Rhagfyr","quadrantids":"Cwadrantids","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orionidau","leonids":"Leonids","geminids":"Geminids","ursids":"Ursids"}},"da":{"title":"3D Astronomisk Observatorium","sun":"Sol","moon":"Måne","aurora":"Aurora vejrudsigt","events":"Astronomiske begivenheder","elevation":"Højde","illumination":"Oplyst","kp_index":"Kp-indeks","aurora_low":"Lav (stille)","aurora_moderate":"Moderat (høje breddegrader)","aurora_high":"Høj (mellem breddegrader)","aurora_storm":"Geomagnetisk storm!","today":"I dag!","in_days_one":"på {days} dag","in_days_other":"på {days} dage","reset_view":"Nulstil visning","auto_rotate":"Roter","loading_3d":"Indlæser 3D-modeller...","webgl_error":"Three.js / WebGL ikke tilgængelig. Installer Shared Three.js-ressource.","editor_title":"Kort titel","editor_sun":"Sun Entity","editor_moon":"Moon Entity (valgfrit)","editor_aurora":"Aurora / Kp Entity (valgfrit)","editor_kp_demo":"Demo Kp-indeks (0-9)","editor_rotate":"Auto-roter scene","editor_events":"Vis astronomiske begivenheder","phases":{"new_moon":"Nymåne","waxing_crescent":"Voksende halvmåne","first_quarter":"Første kvartal","waxing_gibbous":"Voksende Gibbous","full_moon":"Fuldmåne","waning_gibbous":"Aftagende Gibbous","last_quarter":"Sidste kvartal","waning_crescent":"Aftagende halvmåne"},"events_list":{"march_equinox":"marts Jævndøgn","june_solstice":"juni solhverv","september_equinox":"september Jævndøgn","december_solstice":"december solhverv","quadrantids":"Kvadrantider","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseider","orionids":"Orionider","leonids":"Leonider","geminids":"Geminider","ursids":"Ursider"}},"de":{"title":"3D Astronomie-Observatorium","sun":"Sonne","moon":"Mond","aurora":"Polarlicht-Prognose","events":"Astronomische Ereignisse","elevation":"Höhe","illumination":"Beleuchtet","kp_index":"Kp-Index","aurora_low":"Gering (Ruhig)","aurora_moderate":"Mäßig (Hohe Breiten)","aurora_high":"Hoch (Mittlere Breiten)","aurora_storm":"Geomagnetischer Sturm!","today":"Heute!","in_days_one":"in {days} Tag","in_days_other":"in {days} Tagen","reset_view":"Ansicht zurücksetzen","auto_rotate":"Drehen","loading_3d":"Lade 3D-Modelle...","webgl_error":"Three.js / WebGL nicht verfügbar. Bitte Shared Three.js Resource installieren.","editor_title":"Kartentitel","editor_sun":"Sonnen-Entität","editor_moon":"Mond-Entität (optional)","editor_aurora":"Aurora- / Kp-Entität (optional)","editor_kp_demo":"Demo Kp-Index (0–9)","editor_rotate":"Szene automatisch drehen","editor_events":"Astronomische Ereignisse anzeigen","phases":{"new_moon":"Neumond","waxing_crescent":"Zunehmende Sichel","first_quarter":"Erstes Viertel","waxing_gibbous":"Zunehmender Mond","full_moon":"Vollmond","waning_gibbous":"Abnehmender Mond","last_quarter":"Letztes Viertel","waning_crescent":"Abnehmende Sichel"},"events_list":{"march_equinox":"Frühlings-Tagundnachtgleiche","june_solstice":"Sommersonnenwende","september_equinox":"Herbst-Tagundnachtgleiche","december_solstice":"Wintersonnenwende","quadrantids":"Quadrantiden","lyrids":"Lyriden","eta_aquariids":"Eta-Aquariiden","perseids":"Perseiden","orionids":"Orioniden","leonids":"Leoniden","geminids":"Geminiden","ursids":"Ursiden"}},"el":{"title":"3D Αστρονομικό Παρατηρητήριο","sun":"Κυρ","moon":"Σελήνη","aurora":"Πρόβλεψη Aurora","events":"Αστρονομικά Γεγονότα","elevation":"Υψόμετρο","illumination":"Φωτισμένο","kp_index":"Δείκτης Kp","aurora_low":"Χαμηλό (Ήσυχο)","aurora_moderate":"Μέτρια (Υψηλά γεωγραφικά πλάτη)","aurora_high":"Υψηλό (μεσαία γεωγραφικά πλάτη)","aurora_storm":"Γεωμαγνητική καταιγίδα!","today":"Σήμερα!","in_days_one":"σε {days} ημέρα","in_days_other":"σε {days} μέρες","reset_view":"Επαναφορά προβολής","auto_rotate":"Περιστροφή","loading_3d":"Φόρτωση μοντέλων 3D...","webgl_error":"Το Three.js / WebGL δεν είναι διαθέσιμο. Εγκαταστήστε το Shared Three.js Resource.","editor_title":"Τίτλος κάρτας","editor_sun":"Ήλιος Οντότητα","editor_moon":"Οντότητα σελήνης (προαιρετικό)","editor_aurora":"Aurora / Kp Entity (προαιρετικό)","editor_kp_demo":"Δείκτης επίδειξης Kp (0-9)","editor_rotate":"Αυτόματη περιστροφή σκηνής","editor_events":"Εμφάνιση Αστρονομικών Γεγονότων","phases":{"new_moon":"Νέα Σελήνη","waxing_crescent":"Ημισέληνος με κερί","first_quarter":"Πρώτο τρίμηνο","waxing_gibbous":"Αποτρίχωση Gibbous","full_moon":"Πανσέληνος","waning_gibbous":"Waning Gibbous","last_quarter":"Τελευταίο τρίμηνο","waning_crescent":"Ημισέληνος που εξαφανίζεται"},"events_list":{"march_equinox":"Ισημερία Μαρτίου","june_solstice":"Ηλιοστάσιο Ιουνίου","september_equinox":"Ισημερία Σεπτεμβρίου","december_solstice":"Ηλιοστάσιο του Δεκεμβρίου","quadrantids":"Τεταρτοσφαίρια","lyrids":"Λυρίδες","eta_aquariids":"Eta Aquariids","perseids":"Περσείδες","orionids":"Ωριωνίδες","leonids":"Λεωνίδες","geminids":"Δίδυμοι","ursids":"Ουρσίδες"}},"en-GB":{"title":"3D Astronomical Observatory","sun":"Sun","moon":"Moon","aurora":"Aurora Forecast","events":"Astronomical Events","elevation":"Elevation","illumination":"Illuminated","kp_index":"Kp Index","aurora_low":"Low (Quiet)","aurora_moderate":"Moderate (High Latitudes)","aurora_high":"High (Mid Latitudes)","aurora_storm":"Geomagnetic Storm!","today":"Today!","in_days_one":"in {days} day","in_days_other":"in {days} days","reset_view":"Reset View","auto_rotate":"Rotate","loading_3d":"Loading 3D models...","webgl_error":"Three.js / WebGL unavailable. Install Shared Three.js Resource.","editor_title":"Card Title","editor_sun":"Sun Entity","editor_moon":"Moon Entity (optional)","editor_aurora":"Aurora / Kp Entity (optional)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Auto-Rotate Scene","editor_events":"Show Astronomical Events","phases":{"new_moon":"New Moon","waxing_crescent":"Waxing Crescent","first_quarter":"First Quarter","waxing_gibbous":"Waxing Gibbous","full_moon":"Full Moon","waning_gibbous":"Waning Gibbous","last_quarter":"Last Quarter","waning_crescent":"Waning Crescent"},"events_list":{"march_equinox":"March Equinox","june_solstice":"June Solstice","september_equinox":"September Equinox","december_solstice":"December Solstice","quadrantids":"Quadrantids","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orionids","leonids":"Leonids","geminids":"Geminids","ursids":"Ursids"}},"en":{"title":"3D Astronomical Observatory","sun":"Sun","moon":"Moon","aurora":"Aurora Forecast","events":"Astronomical Events","elevation":"Elevation","illumination":"Illuminated","kp_index":"Kp Index","aurora_low":"Low (Quiet)","aurora_moderate":"Moderate (High Latitudes)","aurora_high":"High (Mid Latitudes)","aurora_storm":"Geomagnetic Storm!","today":"Today!","in_days_one":"in {days} day","in_days_other":"in {days} days","reset_view":"Reset View","auto_rotate":"Rotate","loading_3d":"Loading 3D models...","webgl_error":"Three.js / WebGL unavailable. Install Shared Three.js Resource.","editor_title":"Card Title","editor_sun":"Sun Entity","editor_moon":"Moon Entity (optional)","editor_aurora":"Aurora / Kp Entity (optional)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Auto-Rotate Scene","editor_events":"Show Astronomical Events","phases":{"new_moon":"New Moon","waxing_crescent":"Waxing Crescent","first_quarter":"First Quarter","waxing_gibbous":"Waxing Gibbous","full_moon":"Full Moon","waning_gibbous":"Waning Gibbous","last_quarter":"Last Quarter","waning_crescent":"Waning Crescent"},"events_list":{"march_equinox":"March Equinox","june_solstice":"June Solstice","september_equinox":"September Equinox","december_solstice":"December Solstice","quadrantids":"Quadrantids","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orionids","leonids":"Leonids","geminids":"Geminids","ursids":"Ursids"}},"eo":{"title":"3D Astronomia Observatorio","sun":"Suno","moon":"Luno","aurora":"Aŭrora Prognozo","events":"Astronomiaj Eventoj","elevation":"Alteco","illumination":"Lumigita","kp_index":"Kp-Indekso","aurora_low":"Malalta (Trankvila)","aurora_moderate":"Modera (Altaj latitudoj)","aurora_high":"Alta (Mezaj Latitudoj)","aurora_storm":"Geomagneta Ŝtormo!","today":"Hodiaŭ!","in_days_one":"en {days} tago","in_days_other":"en {days} tagoj","reset_view":"Restarigi Vidon","auto_rotate":"Rotacii","loading_3d":"Ŝargante 3D-modelojn...","webgl_error":"Three.js / WebGL nedisponebla. Instalu Shared Three.js Resource.","editor_title":"Karto-Titolo","editor_sun":"Suna Ento","editor_moon":"Luna Ento (laŭvola)","editor_aurora":"Aŭrora/Kp-Entaĵo (laŭvola)","editor_kp_demo":"Demo Kp-Indekso (0-9)","editor_rotate":"Aŭtomata Rotaci Sceno","editor_events":"Montru Astronomiajn Eventojn","phases":{"new_moon":"Novluno","waxing_crescent":"Veksanta Lunarko","first_quarter":"Unua Kvarono","waxing_gibbous":"Waxing Gibbous","full_moon":"Plena Luno","waning_gibbous":"Malkreskanta Gibozo","last_quarter":"Lasta Kvarono","waning_crescent":"Malkreskanta Lunarko"},"events_list":{"march_equinox":"Ekvinokso de marto","june_solstice":"Junio Solstico","september_equinox":"Ekvinokso de septembro","december_solstice":"Solstico de decembro","quadrantids":"Kvadrantidoj","lyrids":"Lyrids","eta_aquariids":"Eta Akvariedoj","perseids":"Perseidoj","orionids":"Orionidoj","leonids":"Leonidoj","geminids":"Geminidoj","ursids":"Ursidoj"}},"es-419":{"title":"Observatorio Astronómico 3D","sun":"sol","moon":"luna","aurora":"Pronóstico de auroras","events":"Eventos astronómicos","elevation":"Elevación","illumination":"Iluminado","kp_index":"Índice kp","aurora_low":"Bajo (silencioso)","aurora_moderate":"Moderado (latitudes altas)","aurora_high":"Alta (latitudes medias)","aurora_storm":"¡Tormenta geomagnética!","today":"¡Hoy!","in_days_one":"en {days} dia","in_days_other":"en {days} dias","reset_view":"Restablecer vista","auto_rotate":"rotar","loading_3d":"Cargando modelos 3D...","webgl_error":"Three.js/WebGL no disponible. Instale el recurso compartido Three.js.","editor_title":"Título de la tarjeta","editor_sun":"Entidad Sol","editor_moon":"Entidad lunar (opcional)","editor_aurora":"Entidad Aurora / Kp (opcional)","editor_kp_demo":"Índice de Kp de demostración (0-9)","editor_rotate":"Escena de rotación automática","editor_events":"Mostrar eventos astronómicos","phases":{"new_moon":"luna nueva","waxing_crescent":"Media luna creciente","first_quarter":"Primer trimestre","waxing_gibbous":"Gibosa creciente","full_moon":"luna llena","waning_gibbous":"Gibosa menguante","last_quarter":"Último trimestre","waning_crescent":"Media Luna Menguante"},"events_list":{"march_equinox":"Equinoccio de marzo","june_solstice":"solsticio de junio","september_equinox":"Equinoccio de septiembre","december_solstice":"Solsticio de diciembre","quadrantids":"Cuadrántidas","lyrids":"Líridas","eta_aquariids":"Eta Acuáridas","perseids":"perseidas","orionids":"Oriónidas","leonids":"Leónidas","geminids":"Gemínidas","ursids":"Úrsidas"}},"es":{"title":"Observatorio Astronómico 3D","sun":"sol","moon":"luna","aurora":"Pronóstico de auroras","events":"Eventos astronómicos","elevation":"Elevación","illumination":"Iluminado","kp_index":"Índice kp","aurora_low":"Bajo (silencioso)","aurora_moderate":"Moderado (latitudes altas)","aurora_high":"Alta (latitudes medias)","aurora_storm":"¡Tormenta geomagnética!","today":"¡Hoy!","in_days_one":"en {days} dia","in_days_other":"en {days} dias","reset_view":"Restablecer vista","auto_rotate":"rotar","loading_3d":"Cargando modelos 3D...","webgl_error":"Three.js/WebGL no disponible. Instale el recurso compartido Three.js.","editor_title":"Título de la tarjeta","editor_sun":"Entidad Sol","editor_moon":"Entidad lunar (opcional)","editor_aurora":"Entidad Aurora / Kp (opcional)","editor_kp_demo":"Índice de Kp de demostración (0-9)","editor_rotate":"Escena de rotación automática","editor_events":"Mostrar eventos astronómicos","phases":{"new_moon":"luna nueva","waxing_crescent":"Media luna creciente","first_quarter":"Primer trimestre","waxing_gibbous":"Gibosa creciente","full_moon":"luna llena","waning_gibbous":"Gibosa menguante","last_quarter":"Último trimestre","waning_crescent":"Media Luna Menguante"},"events_list":{"march_equinox":"Equinoccio de marzo","june_solstice":"solsticio de junio","september_equinox":"Equinoccio de septiembre","december_solstice":"Solsticio de diciembre","quadrantids":"Cuadrántidas","lyrids":"Líridas","eta_aquariids":"Eta Acuáridas","perseids":"perseidas","orionids":"Oriónidas","leonids":"Leónidas","geminids":"Gemínidas","ursids":"Úrsidas"}},"et":{"title":"3D astronoomiline vaatluskeskus","sun":"Päike","moon":"Kuu","aurora":"Aurora prognoos","events":"Astronoomilised sündmused","elevation":"Kõrgus","illumination":"Valgustatud","kp_index":"Kp Indeks","aurora_low":"Madal (vaikne)","aurora_moderate":"Mõõdukas (kõrged laiuskraadid)","aurora_high":"Kõrge (keskmised laiuskraadid)","aurora_storm":"Geomagnetiline torm!","today":"Täna!","in_days_one":"{days} päeva jooksul","in_days_other":"{days} päeva jooksul","reset_view":"Lähtesta vaade","auto_rotate":"Pöörake","loading_3d":"3D-mudelite laadimine...","webgl_error":"Three.js / WebGL pole saadaval. Installige jagatud Three.js-i ressurss.","editor_title":"Kaardi pealkiri","editor_sun":"Päikese üksus","editor_moon":"Kuu olem (valikuline)","editor_aurora":"Aurora / Kp-üksus (valikuline)","editor_kp_demo":"Demo Kp indeks (0-9)","editor_rotate":"Stseeni automaatne pööramine","editor_events":"Näita astronoomilisi sündmusi","phases":{"new_moon":"Noorkuu","waxing_crescent":"Kasvav poolkuu","first_quarter":"Esimene kvartal","waxing_gibbous":"Vahatamine Gibbous","full_moon":"Täiskuu","waning_gibbous":"Kahanev Gibbous","last_quarter":"Eelmine kvartal","waning_crescent":"Kahanev poolkuu"},"events_list":{"march_equinox":"märtsi pööripäev","june_solstice":"juuni pööripäev","september_equinox":"septembri pööripäev","december_solstice":"detsembri pööripäev","quadrantids":"Kvadrantiidid","lyrids":"Lüürid","eta_aquariids":"Eta Aquariids","perseids":"Perseidid","orionids":"Orioniidid","leonids":"Leoniidid","geminids":"Geminiidid","ursids":"Ursid"}},"eu":{"title":"3D Behatoki Astronomikoa","sun":"Eguzkia","moon":"Ilargia","aurora":"Aurora Iragarpena","events":"Gertaera Astronomikoak","elevation":"Altxaera","illumination":"Argiztatuta","kp_index":"Kp indizea","aurora_low":"Baxua (isila)","aurora_moderate":"Ertaina (Latitude altuak)","aurora_high":"Altua (erdialdeko latitudeak)","aurora_storm":"Ekaitz geomagnetikoa!","today":"Gaur!","in_days_one":"egun 1ean {days}","in_days_other":"{days} egunetan","reset_view":"Berrezarri ikuspegia","auto_rotate":"Biratu","loading_3d":"3D ereduak kargatzen...","webgl_error":"Three.js / WebGL ez dago erabilgarri. Instalatu Shared Three.js Resource.","editor_title":"Txartelaren izenburua","editor_sun":"Eguzki Entitatea","editor_moon":"Moon Entitatea (aukerakoa)","editor_aurora":"Aurora / Kp Entitatea (aukerakoa)","editor_kp_demo":"Demo Kp indizea (0-9)","editor_rotate":"Biratu automatikoko eszena","editor_events":"Erakutsi Gertaera Astronomikoak","phases":{"new_moon":"Ilberria","waxing_crescent":"Argizari Ilargia","first_quarter":"Lehen Hiruhilekoa","waxing_gibbous":"Argizaria Gibosa","full_moon":"Ilargi betea","waning_gibbous":"Gibosa galtzen","last_quarter":"Azken Hiruhilekoa","waning_crescent":"Ilargierdi beherakorra"},"events_list":{"march_equinox":"Martxoko ekinozioa","june_solstice":"Ekaineko solstizioa","september_equinox":"Iraileko ekinozioa","december_solstice":"Abenduko solstizioa","quadrantids":"Koadrantidoak","lyrids":"Liridak","eta_aquariids":"Eta Aquariids","perseids":"Perseidak","orionids":"Orionidoak","leonids":"Leonidoak","geminids":"Geminidak","ursids":"Ursidak"}},"fa":{"title":"رصدخانه نجومی سه بعدی","sun":"خورشید","moon":"ماه","aurora":"پیش بینی شفق قطبی","events":"رویدادهای نجومی","elevation":"ارتفاع","illumination":"نورانی شده است","kp_index":"شاخص Kp","aurora_low":"کم (آرام)","aurora_moderate":"متوسط (عرض های جغرافیایی بالا)","aurora_high":"بالا (عرض های جغرافیایی متوسط)","aurora_storm":"طوفان ژئومغناطیسی!","today":"امروز!","in_days_one":"در {days} روز","in_days_other":"در {days} روز","reset_view":"بازنشانی نمای","auto_rotate":"چرخش","loading_3d":"در حال بارگیری مدل های سه بعدی...","webgl_error":"Three.js / WebGL در دسترس نیست. منبع Shared Three.js را نصب کنید.","editor_title":"عنوان کارت","editor_sun":"موجودیت خورشید","editor_moon":"موجودیت ماه (اختیاری)","editor_aurora":"Aurora / Kp Entity (اختیاری)","editor_kp_demo":"شاخص Kp نمایشی (0-9)","editor_rotate":"چرخش خودکار صحنه","editor_events":"نمایش رویدادهای نجومی","phases":{"new_moon":"ماه نو","waxing_crescent":"هلال اپیلاسیون","first_quarter":"سه ماهه اول","waxing_gibbous":"اپیلاسیون گیبوس","full_moon":"ماه کامل","waning_gibbous":"وینگ گیبوس","last_quarter":"سه ماهه آخر","waning_crescent":"هلال رو به زوال"},"events_list":{"march_equinox":"اعتدال مارس","june_solstice":"انقلاب ژوئن","september_equinox":"اعتدال سپتامبر","december_solstice":"انقلاب دسامبر","quadrantids":"ربع","lyrids":"لیریدها","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"اوریونیدها","leonids":"لئونیدها","geminids":"جوزاها","ursids":"ارسیدها"}},"fi":{"title":"3D Astronomical Observatory","sun":"Sun","moon":"Kuu","aurora":"Auroran ennuste","events":"Tähtitieteelliset tapahtumat","elevation":"Korkeus","illumination":"Valaistu","kp_index":"Kp-indeksi","aurora_low":"Matala (hiljainen)","aurora_moderate":"Keskitaso (korkeat leveysasteet)","aurora_high":"Korkea (keskipitkä leveysaste)","aurora_storm":"Geomagneettinen myrsky!","today":"Tänään!","in_days_one":"{days} päivässä","in_days_other":"{days} päivässä","reset_view":"Palauta näkymä","auto_rotate":"Kierrä","loading_3d":"Ladataan 3D-malleja...","webgl_error":"Three.js / WebGL ei saatavilla. Asenna jaettu Three.js-resurssi.","editor_title":"Kortin otsikko","editor_sun":"Aurinko-entiteetti","editor_moon":"Kuun entiteetti (valinnainen)","editor_aurora":"Aurora / Kp Entity (valinnainen)","editor_kp_demo":"Demo Kp -indeksi (0-9)","editor_rotate":"Kierrä kohtaus automaattisesti","editor_events":"Näytä tähtitieteelliset tapahtumat","phases":{"new_moon":"Uusi kuu","waxing_crescent":"Kasvava Crescent","first_quarter":"Ensimmäinen vuosineljännes","waxing_gibbous":"Vahaus Gibbous","full_moon":"Täysikuu","waning_gibbous":"Hiipuva Gibbous","last_quarter":"Viimeinen vuosineljännes","waning_crescent":"Hiipuva Crescent"},"events_list":{"march_equinox":"Maaliskuun päiväntasaus","june_solstice":"Kesäkuun päivänseisaus","september_equinox":"Syyskuun päiväntasaus","december_solstice":"Joulukuun päivänseisaus","quadrantids":"Quadrantids","lyrids":"Lyridat","eta_aquariids":"Eta Aquariids","perseids":"Perseidit","orionids":"Orionidit","leonids":"Leonidit","geminids":"Geminidit","ursids":"Ursidit"}},"fr":{"title":"Observatoire Astronomique 3D","sun":"Soleil","moon":"Lune","aurora":"Prévisions des aurores","events":"Événements astronomiques","elevation":"Élévation","illumination":"Illuminé","kp_index":"Indice Kp","aurora_low":"Faible (silencieux)","aurora_moderate":"Modéré (hautes latitudes)","aurora_high":"Élevé (Latitudes moyennes)","aurora_storm":"Tempête géomagnétique !","today":"Aujourd'hui!","in_days_one":"en {days} jour","in_days_other":"dans {days} jours","reset_view":"Réinitialiser la vue","auto_rotate":"Rotation","loading_3d":"Chargement des modèles 3D...","webgl_error":"Three.js / WebGL indisponible. Installez la ressource Three.js partagée.","editor_title":"Titre de la carte","editor_sun":"Entité Soleil","editor_moon":"Entité lunaire (facultatif)","editor_aurora":"Entité Aurora / Kp (facultatif)","editor_kp_demo":"Indice Kp de démonstration (0-9)","editor_rotate":"Scène à rotation automatique","editor_events":"Afficher les événements astronomiques","phases":{"new_moon":"Nouvelle Lune","waxing_crescent":"Croissant d'épilation","first_quarter":"Premier trimestre","waxing_gibbous":"Épilation gibbeuse","full_moon":"Pleine Lune","waning_gibbous":"Gibbeux décroissant","last_quarter":"Dernier trimestre","waning_crescent":"Croissant décroissant"},"events_list":{"march_equinox":"Équinoxe de mars","june_solstice":"Solstice de juin","september_equinox":"Équinoxe de septembre","december_solstice":"Solstice de décembre","quadrantids":"Quadrantides","lyrids":"Lyrides","eta_aquariids":"Eta Aquariidés","perseids":"Perséides","orionids":"Orionides","leonids":"Léonides","geminids":"Géminides","ursids":"Ursides"}},"fy":{"title":"3D Astronomical Observatory","sun":"Sinne","moon":"Moanne","aurora":"Aurora Forecast","events":"Astronomyske eveneminten","elevation":"Ferheging","illumination":"Ferljochte","kp_index":"Kp Index","aurora_low":"Leech (stil)","aurora_moderate":"Matich (hege breedtegraden)","aurora_high":"Heech (midden breedtegraden)","aurora_storm":"Geomagnetyske stoarm!","today":"Hjoed!","in_days_one":"yn {days} dei","in_days_other":"yn {days} dagen","reset_view":"Weromsette View","auto_rotate":"Rotearje","loading_3d":"3D-modellen laden...","webgl_error":"Three.js / WebGL net beskikber. Ynstallearje Shared Three.js Resource.","editor_title":"Kaarttitel","editor_sun":"Sun Entity","editor_moon":"Moon Entity (opsjoneel)","editor_aurora":"Aurora / Kp Entity (opsjoneel)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Auto-Rotate Scene","editor_events":"Lit astronomyske eveneminten sjen","phases":{"new_moon":"Nije moanne","waxing_crescent":"Waxing Crescent","first_quarter":"Earste kertier","waxing_gibbous":"Waxing Gibbous","full_moon":"Folle moanne","waning_gibbous":"Waning Gibbous","last_quarter":"Lêste kertier","waning_crescent":"Waning Crescent"},"events_list":{"march_equinox":"Maart Equinox","june_solstice":"June Solstice","september_equinox":"Septimber Equinox","december_solstice":"Desimber Solstice","quadrantids":"Kwadrantiden","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseiden","orionids":"Orioniden","leonids":"Leonids","geminids":"Geminiden","ursids":"Ursids"}},"ga":{"title":"Réadlann Réalteolaíoch 3D","sun":"Ghrian","moon":"Gealach","aurora":"Réamhaisnéis Aurora","events":"Imeachtaí Réalteolaíocha","elevation":"Airde","illumination":"Soilsithe","kp_index":"Innéacs Kp","aurora_low":"Ísle (Ciúin)","aurora_moderate":"Measartha (Ardleithead)","aurora_high":"Ard (Lár Domhanleithead)","aurora_storm":"Stoirm Geomagnetic!","today":"Inniu!","in_days_one":"i {days} lá","in_days_other":"i {days} lá","reset_view":"Athshocraigh Amharc","auto_rotate":"Rothlaigh","loading_3d":"Múnlaí 3D á lódáil...","webgl_error":"Níl Three.js / WebGL ar fáil. Suiteáil Acmhainn Roinnte Three.js.","editor_title":"Teideal an Chárta","editor_sun":"Aonán Sun","editor_moon":"Aonán Gealach (roghnach)","editor_aurora":"Aonán Aurora / Kp (roghnach)","editor_kp_demo":"Innéacs Demo Kp (0-9)","editor_rotate":"Radharc Uath-Rothlaigh","editor_events":"Taispeáin Imeachtaí Réalteolaíocha","phases":{"new_moon":"Gealach Nua","waxing_crescent":"Corrán céirithe","first_quarter":"An Chéad Cheathrú","waxing_gibbous":"Waxing Gibbous","full_moon":"Gealach Lán","waning_gibbous":"Gibbous uaigneach","last_quarter":"Ceathrú dheireanach","waning_crescent":"Corrán Éanlaithe"},"events_list":{"march_equinox":"Equinox Márta","june_solstice":"Grianstad an Mheithimh","september_equinox":"Meán Fómhair Meán Fómhair","december_solstice":"Grianstad na Nollag","quadrantids":"Ceathairnidí","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orainidí","leonids":"Leonids","geminids":"Geminis","ursids":"Ursaigh"}},"gl":{"title":"Observatorio Astronómico 3D","sun":"Sol","moon":"Lúa","aurora":"Previsión Aurora","events":"Eventos astronómicos","elevation":"Elevación","illumination":"Iluminado","kp_index":"Índice Kp","aurora_low":"Baixo (silencioso)","aurora_moderate":"Moderado (latitudes altas)","aurora_high":"Alta (Latitudes medias)","aurora_storm":"Tormenta Xeomagnética!","today":"Hoxe!","in_days_one":"en {days} día","in_days_other":"en {days} días","reset_view":"Restablecer vista","auto_rotate":"Xirar","loading_3d":"Cargando modelos 3D...","webgl_error":"Three.js/WebGL non dispoñible. Instala o recurso compartido Three.js.","editor_title":"Título da tarxeta","editor_sun":"Entidade Sun","editor_moon":"Entidade da Lúa (opcional)","editor_aurora":"Entidade Aurora / Kp (opcional)","editor_kp_demo":"Índice Kp de demostración (0-9)","editor_rotate":"Escena de rotación automática","editor_events":"Mostrar eventos astronómicos","phases":{"new_moon":"Lúa Nova","waxing_crescent":"Crecente Crecente","first_quarter":"Primeiro trimestre","waxing_gibbous":"Giboso encerado","full_moon":"Lúa chea","waning_gibbous":"Giboso minguante","last_quarter":"Último trimestre","waning_crescent":"Crecente Menguante"},"events_list":{"march_equinox":"Equinoccio de marzo","june_solstice":"Solsticio de xuño","september_equinox":"Equinoccio de setembro","december_solstice":"Solsticio de decembro","quadrantids":"Cuadrántidas","lyrids":"Líridas","eta_aquariids":"Eta Aquariids","perseids":"Perseidas","orionids":"Oriónidas","leonids":"Leónidas","geminids":"Xemínidas","ursids":"ursidas"}},"gsw":{"title":"3D-Astronomisches Observatorium","sun":"Sonne","moon":"Mond","aurora":"Aurora-Prognose","events":"Astronomische Ereignisse","elevation":"Höhe","illumination":"Beleuchtet","kp_index":"Kp-Index","aurora_low":"Niedrig (leise)","aurora_moderate":"Mäßig (Hohe Breiten)","aurora_high":"Hoch (mittlere Breiten)","aurora_storm":"Geomagnetischer Sturm!","today":"Heute!","in_days_one":"in {days} Tag","in_days_other":"in {days} Tagen","reset_view":"Ansicht zurücksetzen","auto_rotate":"Drehen","loading_3d":"3D-Modelle werden geladen...","webgl_error":"Three.js / WebGL nicht verfügbar. Installieren Sie die freigegebene Three.js-Ressource.","editor_title":"Kartentitel","editor_sun":"Sonnenwesen","editor_moon":"Mondwesen (optional)","editor_aurora":"Aurora / Kp-Entität (optional)","editor_kp_demo":"Demo-Kp-Index (0-9)","editor_rotate":"Szene automatisch drehen","editor_events":"Astronomische Ereignisse anzeigen","phases":{"new_moon":"Neumond","waxing_crescent":"Wachsender Halbmond","first_quarter":"Erstes Viertel","waxing_gibbous":"Wachsender Gibbous","full_moon":"Vollmond","waning_gibbous":"Abnehmender Gibbous","last_quarter":"Letztes Viertel","waning_crescent":"Abnehmender Halbmond"},"events_list":{"march_equinox":"März-Tagundnachtgleiche","june_solstice":"Sonnenwende im Juni","september_equinox":"September-Tagundnachtgleiche","december_solstice":"Sonnenwende im Dezember","quadrantids":"Quadrantiden","lyrids":"Lyriden","eta_aquariids":"Eta-Aquariiden","perseids":"Perseiden","orionids":"Orioniden","leonids":"Leoniden","geminids":"Geminiden","ursids":"Ursiden"}},"he":{"title":"מצפה כוכבים אסטרונומי תלת מימד","sun":"שמש","moon":"ירח","aurora":"תחזית אורורה","events":"אירועים אסטרונומיים","elevation":"גובה","illumination":"מואר","kp_index":"מדד Kp","aurora_low":"נמוך (שקט)","aurora_moderate":"בינוני (קווי רוחב גבוהים)","aurora_high":"גבוה (בינוני קווי רוחב)","aurora_storm":"סופה גיאומגנטית!","today":"הַיוֹם!","in_days_one":"תוך יום {days}","in_days_other":"תוך {days} ימים","reset_view":"אפס את התצוגה","auto_rotate":"סובב","loading_3d":"טוען מודלים תלת מימדיים...","webgl_error":"Three.js / WebGL אינו זמין. התקן את Shared Three.js Resource.","editor_title":"כותרת הכרטיס","editor_sun":"ישות שמש","editor_moon":"ישות ירח (אופציונלי)","editor_aurora":"Aurora / Kp Entity (אופציונלי)","editor_kp_demo":"מדד Kp הדגמה (0-9)","editor_rotate":"סצנת סיבוב אוטומטי","editor_events":"הצג אירועים אסטרונומיים","phases":{"new_moon":"ירח חדש","waxing_crescent":"סהר שעווה","first_quarter":"רבעון ראשון","waxing_gibbous":"שעווה Gibbous","full_moon":"ירח מלא","waning_gibbous":"גיבוס דועך","last_quarter":"רבעון אחרון","waning_crescent":"סהר הולך ופוחת"},"events_list":{"march_equinox":"שוויון מרץ","june_solstice":"יוני היפוך","september_equinox":"שוויון ספטמבר","december_solstice":"היפוך דצמבר","quadrantids":"מרובעים","lyrids":"לירידים","eta_aquariids":"אטה אקווריידים","perseids":"פרסידים","orionids":"אוריונידים","leonids":"ליאונידים","geminids":"תאומים","ursids":"אורסידס"}},"hi":{"title":"3डी खगोलीय वेधशाला","sun":"रवि","moon":"चाँद","aurora":"अरोड़ा पूर्वानुमान","events":"खगोलीय घटनाएँ","elevation":"ऊंचाई","illumination":"प्रकाशित","kp_index":"केपी सूचकांक","aurora_low":"कम (शांत)","aurora_moderate":"मध्यम (उच्च अक्षांश)","aurora_high":"उच्च (मध्य अक्षांश)","aurora_storm":"भूचुम्बकीय तूफ़ान!","today":"आज!","in_days_one":"{days} दिन में","in_days_other":"{days} दिनों में","reset_view":"दृश्य रीसेट करें","auto_rotate":"घुमाएँ","loading_3d":"3D मॉडल लोड हो रहे हैं...","webgl_error":"तीन.जेएस/वेबजीएल अनुपलब्ध। साझा थ्री.जेएस संसाधन स्थापित करें।","editor_title":"कार्ड शीर्षक","editor_sun":"सन एंटिटी","editor_moon":"चंद्रमा इकाई (वैकल्पिक)","editor_aurora":"अरोरा/केपी एंटिटी (वैकल्पिक)","editor_kp_demo":"डेमो केपी इंडेक्स (0-9)","editor_rotate":"ऑटो-रोटेट दृश्य","editor_events":"खगोलीय घटनाएँ दिखाएँ","phases":{"new_moon":"अमावस्या","waxing_crescent":"वैक्सिंग क्रिसेंट","first_quarter":"पहली तिमाही","waxing_gibbous":"वैक्सिंग गिब्बोस","full_moon":"पूर्णिमा","waning_gibbous":"घटते गिब्बोस","last_quarter":"अंतिम तिमाही","waning_crescent":"ढलता वर्धमान"},"events_list":{"march_equinox":"मार्च विषुव","june_solstice":"जून संक्रांति","september_equinox":"सितंबर विषुव","december_solstice":"दिसंबर संक्रांति","quadrantids":"चतुर्भुज","lyrids":"लिरिड्स","eta_aquariids":"एटा एक्वारिइड्स","perseids":"पर्सिड्स","orionids":"ओरियोनिड्स","leonids":"लियोनिड्स","geminids":"जेमिनिड्स","ursids":"उर्सिड्स"}},"hr":{"title":"3D astronomski opservatorij","sun":"sunce","moon":"Mjesec","aurora":"Prognoza polarne svjetlosti","events":"Astronomski događaji","elevation":"Nadmorska visina","illumination":"Osvijetljen","kp_index":"Kp indeks","aurora_low":"Nisko (tiho)","aurora_moderate":"Umjereno (visoke geografske širine)","aurora_high":"Visoko (srednje geografske širine)","aurora_storm":"Geomagnetska oluja!","today":"Danas!","in_days_one":"za {days} dan","in_days_other":"za {days} dana","reset_view":"Resetiraj prikaz","auto_rotate":"Rotirajte","loading_3d":"Učitavanje 3D modela...","webgl_error":"Three.js / WebGL nedostupan. Instalirajte zajednički resurs Three.js.","editor_title":"Naslov kartice","editor_sun":"Sunčev entitet","editor_moon":"Mjesečev entitet (izborno)","editor_aurora":"Aurora/Kp entitet (neobavezno)","editor_kp_demo":"Demo Kp indeks (0-9)","editor_rotate":"Automatsko zakretanje scene","editor_events":"Prikaži astronomske događaje","phases":{"new_moon":"mladi mjesec","waxing_crescent":"Rastući polumjesec","first_quarter":"Prva četvrtina","waxing_gibbous":"Waxing Gibbous","full_moon":"Pun Mjesec","waning_gibbous":"Opadajući Gibbous","last_quarter":"Posljednja četvrtina","waning_crescent":"Opadajući polumjesec"},"events_list":{"march_equinox":"ožujski ekvinocij","june_solstice":"Lipanjski solsticij","september_equinox":"Rujanski ekvinocij","december_solstice":"Prosinački solsticij","quadrantids":"Kvadrantidi","lyrids":"Liridi","eta_aquariids":"Eta Aquariids","perseids":"Perzeidi","orionids":"Orionidi","leonids":"Leonide","geminids":"Geminidi","ursids":"Ursidi"}},"hu":{"title":"3D Csillagászati Obszervatórium","sun":"V","moon":"Hold","aurora":"Aurora előrejelzés","events":"Csillagászati események","elevation":"Magasság","illumination":"Megvilágított","kp_index":"Kp Index","aurora_low":"Alacsony (csendes)","aurora_moderate":"Mérsékelt (magas szélességi fokok)","aurora_high":"Magas (közepes szélességi fokok)","aurora_storm":"Geomágneses vihar!","today":"Ma!","in_days_one":"{days} nap alatt","in_days_other":"{days} nap alatt","reset_view":"Nézet visszaállítása","auto_rotate":"Forgatás","loading_3d":"3D modellek betöltése...","webgl_error":"A Three.js / WebGL nem érhető el. Telepítse a megosztott Three.js erőforrást.","editor_title":"Kártya címe","editor_sun":"Nap entitás","editor_moon":"Hold entitás (opcionális)","editor_aurora":"Aurora / Kp Entitás (opcionális)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Jelenet automatikus elforgatása","editor_events":"Csillagászati események megjelenítése","phases":{"new_moon":"Újhold","waxing_crescent":"Gyászoló Félhold","first_quarter":"Első negyed","waxing_gibbous":"Gyantázás Gibbous","full_moon":"Telihold","waning_gibbous":"Hanyatló Gibbous","last_quarter":"Utolsó negyed","waning_crescent":"Hanyatló Félhold"},"events_list":{"march_equinox":"márciusi napéjegyenlőség","june_solstice":"júniusi napforduló","september_equinox":"Szeptemberi napéjegyenlőség","december_solstice":"Decemberi napforduló","quadrantids":"Kvadrantidák","lyrids":"Lyridák","eta_aquariids":"Eta Aquariids","perseids":"Perseidák","orionids":"Orionidák","leonids":"Leonidák","geminids":"Geminidák","ursids":"Ursids"}},"hy":{"title":"3D աստղադիտարան","sun":"Արև","moon":"Լուսին","aurora":"Ավրորայի կանխատեսում","events":"Աստղագիտական իրադարձություններ","elevation":"Բարձրություն","illumination":"Լուսավորված","kp_index":"Kp ինդեքս","aurora_low":"Ցածր (Հանգիստ)","aurora_moderate":"Չափավոր (Բարձր լայնություններ)","aurora_high":"Բարձր (միջին լայնություններ)","aurora_storm":"Գեոմագնիսական փոթորիկ.","today":"Այսօր!","in_days_one":"{days} օրում","in_days_other":"{days} օրում","reset_view":"Վերականգնել տեսքը","auto_rotate":"Պտտել","loading_3d":"3D մոդելների բեռնում...","webgl_error":"Three.js / WebGL անհասանելի է: Տեղադրեք Shared Three.js ռեսուրսը:","editor_title":"Քարտի անվանումը","editor_sun":"Արև էություն","editor_moon":"Լուսնի էություն (ըստ ցանկության)","editor_aurora":"Aurora / Kp Entity (ըստ ցանկության)","editor_kp_demo":"Դեմո Kp ինդեքս (0-9)","editor_rotate":"Ավտոմատ պտտվող տեսարան","editor_events":"Ցույց տալ աստղագիտական իրադարձությունները","phases":{"new_moon":"Նոր Լուսին","waxing_crescent":"Էպիլյացիոն կիսալուսին","first_quarter":"Առաջին եռամսյակ","waxing_gibbous":"Էպիլյացիա Gibbous","full_moon":"Լիալուսին","waning_gibbous":"Ունինգ Գիբուս","last_quarter":"Վերջին եռամսյակ","waning_crescent":"Թուլացող կիսալուսին"},"events_list":{"march_equinox":"Մարտի գիշերահավասար","june_solstice":"Հունիսյան արևադարձ","september_equinox":"Սեպտեմբերյան գիշերահավասար","december_solstice":"Դեկտեմբերյան արևադարձ","quadrantids":"Քառակուսիներ","lyrids":"Լիրիդներ","eta_aquariids":"Eta Aquariids","perseids":"Պերսեիդներ","orionids":"Օրիոնիդներ","leonids":"Լեոնիդներ","geminids":"Երկվորյակներ","ursids":"Ուրսիդներ"}},"id":{"title":"Observatorium Astronomi 3D","sun":"Matahari","moon":"Bulan","aurora":"Prakiraan Aurora","events":"Peristiwa Astronomi","elevation":"Ketinggian","illumination":"Diterangi","kp_index":"Indeks Kp","aurora_low":"Rendah (Tenang)","aurora_moderate":"Sedang (Lintang Tinggi)","aurora_high":"Tinggi (Lintang Tengah)","aurora_storm":"Badai Geomagnetik!","today":"Hari ini!","in_days_one":"dalam {days} hari","in_days_other":"dalam {days} hari","reset_view":"Atur Ulang Tampilan","auto_rotate":"Putar","loading_3d":"Memuat model 3D...","webgl_error":"Three.js / WebGL tidak tersedia. Instal Sumber Daya Three.js Bersama.","editor_title":"Judul Kartu","editor_sun":"Entitas Matahari","editor_moon":"Entitas Bulan (opsional)","editor_aurora":"Entitas Aurora / Kp (opsional)","editor_kp_demo":"Demo Indeks Kp (0-9)","editor_rotate":"Adegan Putar Otomatis","editor_events":"Tampilkan Peristiwa Astronomi","phases":{"new_moon":"Bulan Baru","waxing_crescent":"Bulan Sabit Lilin","first_quarter":"Kuartal Pertama","waxing_gibbous":"Waxing Gibbous","full_moon":"Bulan Purnama","waning_gibbous":"Memudarnya Gibbous","last_quarter":"Kuartal Terakhir","waning_crescent":"Bulan Sabit yang Memudar"},"events_list":{"march_equinox":"Ekuinoks Maret","june_solstice":"titik balik matahari bulan Juni","september_equinox":"Ekuinoks September","december_solstice":"titik balik matahari bulan Desember","quadrantids":"Kuadranid","lyrids":"Lyrid","eta_aquariids":"Eta Aquariid","perseids":"Perseid","orionids":"Orionid","leonids":"Leonid","geminids":"Geminid","ursids":"Ursid"}},"is":{"title":"3D stjörnuathugunarstöð","sun":"Sun","moon":"Tungl","aurora":"Aurora spá","events":"Stjörnufræðilegir atburðir","elevation":"Hækkun","illumination":"Upplýst","kp_index":"Kp vísitala","aurora_low":"Lágt (Rólegt)","aurora_moderate":"Miðlungs (háar breiddargráður)","aurora_high":"Hátt (miðjar breiddargráður)","aurora_storm":"Jarðsegulstormur!","today":"Í dag!","in_days_one":"á {days} degi","in_days_other":"á {days} dögum","reset_view":"Endurstilla útsýni","auto_rotate":"Snúa","loading_3d":"Hleður þrívíddarlíkön...","webgl_error":"Three.js / WebGL ekki tiltækt. Settu upp Shared Three.js Resource.","editor_title":"Titill korts","editor_sun":"Sun Entity","editor_moon":"Moon Entity (valfrjálst)","editor_aurora":"Aurora / Kp eining (valfrjálst)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Sjálfvirk snúningur senu","editor_events":"Sýna stjarnfræðilega atburði","phases":{"new_moon":"Nýtt tungl","waxing_crescent":"Vaxandi hálfmáni","first_quarter":"Fyrsta ársfjórðung","waxing_gibbous":"Vaxandi Gibbous","full_moon":"Fullt tungl","waning_gibbous":"Dvínandi Gibbous","last_quarter":"Síðasta ársfjórðung","waning_crescent":"Minnkandi hálfmáni"},"events_list":{"march_equinox":"Mars jafndægur","june_solstice":"júní sólstöður","september_equinox":"september Equinox","december_solstice":"desember sólstöður","quadrantids":"Fjórðungar","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orionids","leonids":"Leonids","geminids":"Tvíburar","ursids":"Ursids"}},"it":{"title":"Osservatorio Astronomico 3D","sun":"Sole","moon":"Luna","aurora":"Previsioni dell'Aurora","events":"Eventi astronomici","elevation":"Elevazione","illumination":"Illuminato","kp_index":"Indice Kp","aurora_low":"Basso (Silenzioso)","aurora_moderate":"Moderato (alte latitudini)","aurora_high":"Alto (medie latitudini)","aurora_storm":"Tempesta geomagnetica!","today":"Oggi!","in_days_one":"tra {days} giorno","in_days_other":"tra {days} giorni","reset_view":"Reimposta vista","auto_rotate":"Ruota","loading_3d":"Caricamento modelli 3D...","webgl_error":"Three.js/WebGL non disponibile. Installa la risorsa Three.js condivisa.","editor_title":"Titolo della carta","editor_sun":"Entità del Sole","editor_moon":"Entità Lunare (opzionale)","editor_aurora":"Aurora / Entità Kp (opzionale)","editor_kp_demo":"Indice Kp dimostrativo (0-9)","editor_rotate":"Scena con rotazione automatica","editor_events":"Mostra Eventi astronomici","phases":{"new_moon":"Luna Nuova","waxing_crescent":"Mezzaluna ceretta","first_quarter":"Primo quarto","waxing_gibbous":"Gibbosa ceretta","full_moon":"Luna piena","waning_gibbous":"Gibbous calante","last_quarter":"Ultimo quarto","waning_crescent":"Mezzaluna calante"},"events_list":{"march_equinox":"Equinozio di marzo","june_solstice":"Solstizio di giugno","september_equinox":"Equinozio di settembre","december_solstice":"Solstizio di dicembre","quadrantids":"Quadrantidi","lyrids":"Liridi","eta_aquariids":"Eta Acquaridi","perseids":"Perseidi","orionids":"Orionidi","leonids":"Leonidi","geminids":"Geminidi","ursids":"Ursidi"}},"ja":{"title":"3D天文台","sun":"太陽","moon":"月","aurora":"オーロラ予報","events":"天文現象","elevation":"標高","illumination":"イルミネーション付き","kp_index":"Kp インデックス","aurora_low":"低い（静か）","aurora_moderate":"中程度 (高緯度)","aurora_high":"高地（中緯度）","aurora_storm":"地磁気嵐！","today":"今日！","in_days_one":"1日で {days}","in_days_other":"17日以内に {days}","reset_view":"ビューをリセット","auto_rotate":"回転","loading_3d":"3D モデルを読み込み中...","webgl_error":"Three.js / WebGL は利用できません。共有 Three.js リソースをインストールします。","editor_title":"カードタイトル","editor_sun":"太陽の実体","editor_moon":"月の実体 (オプション)","editor_aurora":"オーロラ / Kp エンティティ (オプション)","editor_kp_demo":"デモ Kp インデックス (0-9)","editor_rotate":"シーンの自動回転","editor_events":"天文現象を表示する","phases":{"new_moon":"新月","waxing_crescent":"ワックスがけの三日月","first_quarter":"第 1 四半期","waxing_gibbous":"ギブスのワックスがけ","full_moon":"満月","waning_gibbous":"衰退するギブス","last_quarter":"前四半期","waning_crescent":"下弦の三日月"},"events_list":{"march_equinox":"3月のお彼岸","june_solstice":"6月至","september_equinox":"9月のお彼岸","december_solstice":"12月至","quadrantids":"象限流星群","lyrids":"リリド","eta_aquariids":"みずがめ座イータ座","perseids":"ペルセウス座流星群","orionids":"オリオン座流星群","leonids":"しし座流星群","geminids":"ふたご座流星群","ursids":"ウルス科"}},"ka":{"title":"3D ასტრონომიული ობსერვატორია","sun":"მზე","moon":"მთვარე","aurora":"ავრორას პროგნოზი","events":"ასტრონომიული მოვლენები","elevation":"ამაღლება","illumination":"განათებული","kp_index":"Kp ინდექსი","aurora_low":"დაბალი (მშვიდი)","aurora_moderate":"ზომიერი (მაღალი განედები)","aurora_high":"მაღალი (საშუალო განედები)","aurora_storm":"გეომაგნიტური ქარიშხალი!","today":"დღეს!","in_days_one":"{days} დღეში","in_days_other":"{days} დღეში","reset_view":"ხედის გადატვირთვა","auto_rotate":"როტაცია","loading_3d":"იტვირთება 3D მოდელები...","webgl_error":"Three.js / WebGL მიუწვდომელია. დააინსტალირეთ Shared Three.js რესურსი.","editor_title":"ბარათის სათაური","editor_sun":"მზის არსება","editor_moon":"მთვარის ერთეული (არასავალდებულო)","editor_aurora":"Aurora / Kp Entity (სურვილისამებრ)","editor_kp_demo":"დემო Kp ინდექსი (0-9)","editor_rotate":"სცენის ავტომატური როტაცია","editor_events":"ასტრონომიული მოვლენების ჩვენება","phases":{"new_moon":"ახალი მთვარე","waxing_crescent":"ცვილის ნახევარმთვარე","first_quarter":"პირველი კვარტალი","waxing_gibbous":"ცვილის ცვილი გიბოუსი","full_moon":"სავსე მთვარე","waning_gibbous":"უნაყოფო გიბოუსი","last_quarter":"ბოლო კვარტალი","waning_crescent":"ჩამქრალი ნახევარმთვარე"},"events_list":{"march_equinox":"მარტის ბუნიობა","june_solstice":"ივნისის მზებუდობა","september_equinox":"სექტემბრის ბუნიობა","december_solstice":"დეკემბრის მზებუდობა","quadrantids":"კვადრატი","lyrids":"ლირიდები","eta_aquariids":"Eta Aquariids","perseids":"პერსეიდები","orionids":"ორიონიდები","leonids":"ლეონიდები","geminids":"ტყუპები","ursids":"ურსიდები"}},"ko":{"title":"3D 천문대","sun":"태양","moon":"달","aurora":"오로라 예보","events":"천문현상","elevation":"고도","illumination":"조명","kp_index":"Kp 지수","aurora_low":"낮음(조용함)","aurora_moderate":"보통 (고위도)","aurora_high":"높음(중위도)","aurora_storm":"지자기폭풍!","today":"오늘!","in_days_one":"1일 안에 {days}","in_days_other":"17일 안에 {days}","reset_view":"보기 재설정","auto_rotate":"회전","loading_3d":"3D 모델 로드 중...","webgl_error":"Three.js/WebGL을 사용할 수 없습니다. 공유 Three.js 리소스를 설치합니다.","editor_title":"카드 제목","editor_sun":"썬 엔터티","editor_moon":"달 엔터티(선택 사항)","editor_aurora":"Aurora / Kp 엔터티(선택 사항)","editor_kp_demo":"데모 Kp 지수(0-9)","editor_rotate":"장면 자동 회전","editor_events":"천문 현상 표시","phases":{"new_moon":"뉴문","waxing_crescent":"왁싱 초승달","first_quarter":"1분기","waxing_gibbous":"왁싱","full_moon":"보름달","waning_gibbous":"쇠퇴하는 기버스","last_quarter":"지난 분기","waning_crescent":"쇠퇴하는 초승달"},"events_list":{"march_equinox":"3월 춘분","june_solstice":"6월 동지","september_equinox":"9월 춘분","december_solstice":"12월 동지","quadrantids":"사분면","lyrids":"리리드","eta_aquariids":"에타 물병자리","perseids":"페르세우스","orionids":"오리온자리","leonids":"레오니드","geminids":"쌍둥이자리","ursids":"Ursids"}},"lb":{"title":"3D Astronomesch Observatoire","sun":"Sonn","moon":"Mound","aurora":"Aurora Prognosen","events":"Astronomesch Evenementer","elevation":"Héicht","illumination":"Beliicht","kp_index":"Kp Index","aurora_low":"Niddereg (roueg)","aurora_moderate":"Mëttelméisseg (Héich Breedegraden)","aurora_high":"Héich (Mëttel Breedegraden)","aurora_storm":"Geomagnetesche Stuerm!","today":"Haut!","in_days_one":"an {days} dag","in_days_other":"an {days} Deeg","reset_view":"Reset View","auto_rotate":"Rotéieren","loading_3d":"Lueden 3D Modeller ...","webgl_error":"Three.js / WebGL net verfügbar. Installéiert Shared Three.js Ressource.","editor_title":"Kaart Titel","editor_sun":"Sonn Entitéit","editor_moon":"Moon Entity (optional)","editor_aurora":"Aurora / Kp Entity (optional)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Auto-Rotatioun Szen","editor_events":"Show astronomesch Evenementer","phases":{"new_moon":"Neie Mound","waxing_crescent":"Waxing Crescent","first_quarter":"Éischt Véierel","waxing_gibbous":"Waxing Gibbous","full_moon":"Vollmound","waning_gibbous":"Verschwannen Gibbous","last_quarter":"Leschten Trimester","waning_crescent":"Waning Crescent"},"events_list":{"march_equinox":"Mäerz Equinox","june_solstice":"Juni Solstice","september_equinox":"September Equinox","december_solstice":"Dezember Solstice","quadrantids":"Quadrantiden","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseiden","orionids":"Orioniden","leonids":"Leoniden","geminids":"Geminiden","ursids":"Ursids"}},"lt":{"title":"3D astronomijos observatorija","sun":"Saulė","moon":"Mėnulis","aurora":"Auroros prognozė","events":"Astronominiai įvykiai","elevation":"Pakilimas","illumination":"Apšviestas","kp_index":"Kp indeksas","aurora_low":"Žemas (tylus)","aurora_moderate":"Vidutinis (didelės platumos)","aurora_high":"Aukšta (vidutinės platumos)","aurora_storm":"Geomagnetinė audra!","today":"Šiandien!","in_days_one":"per {days} dieną","in_days_other":"per {days} dienų","reset_view":"Iš naujo nustatyti rodinį","auto_rotate":"Pasukti","loading_3d":"Įkeliami 3D modeliai...","webgl_error":"Three.js / WebGL nepasiekiamas. Įdiekite bendrinamą Three.js šaltinį.","editor_title":"Kortelės pavadinimas","editor_sun":"Saulės esybė","editor_moon":"Mėnulio esybė (neprivaloma)","editor_aurora":"Aurora / Kp subjektas (neprivaloma)","editor_kp_demo":"Demonstracinės Kp indeksas (0-9)","editor_rotate":"Automatiškai pasukti sceną","editor_events":"Rodyti astronominius įvykius","phases":{"new_moon":"Jaunatis","waxing_crescent":"Augantis pusmėnulis","first_quarter":"Pirmas ketvirtis","waxing_gibbous":"Gibbous vaškavimas","full_moon":"Pilnatis","waning_gibbous":"Mažėjantis Gibbousas","last_quarter":"Paskutinis ketvirtis","waning_crescent":"Mažėjantis pusmėnulis"},"events_list":{"march_equinox":"Kovo lygiadienis","june_solstice":"Birželio saulėgrįža","september_equinox":"Rugsėjo lygiadienis","december_solstice":"Gruodžio saulėgrįža","quadrantids":"Kvadrantidai","lyrids":"Lyridai","eta_aquariids":"Eta Aquariids","perseids":"Perseidai","orionids":"Orionidai","leonids":"Leonidai","geminids":"Geminidai","ursids":"Ursidai"}},"lv":{"title":"3D astronomiskā observatorija","sun":"Sv","moon":"Mēness","aurora":"Aurora Prognoze","events":"Astronomiskie notikumi","elevation":"Pacēlums","illumination":"Izgaismots","kp_index":"Kp indekss","aurora_low":"Zems (kluss)","aurora_moderate":"Vidēji (augsti platuma grādi)","aurora_high":"Augsts (vidēji platuma grādi)","aurora_storm":"Ģeomagnētiskā vētra!","today":"Šodien!","in_days_one":"{days} dienā","in_days_other":"{days} dienu laikā","reset_view":"Atiestatīt skatu","auto_rotate":"Pagriezt","loading_3d":"Notiek 3D modeļu ielāde...","webgl_error":"Three.js / WebGL nav pieejams. Instalējiet kopīgoto Three.js resursu.","editor_title":"Kartes nosaukums","editor_sun":"Saules būtne","editor_moon":"Mēness būtne (pēc izvēles)","editor_aurora":"Aurora/Kp entītija (pēc izvēles)","editor_kp_demo":"Demonstrācijas Kp indekss (0-9)","editor_rotate":"Automātiski pagriezt sižetu","editor_events":"Rādīt astronomiskos notikumus","phases":{"new_moon":"Jauns Mēness","waxing_crescent":"Augošs pusmēness","first_quarter":"Pirmais ceturksnis","waxing_gibbous":"Vaksācija Gibbous","full_moon":"Pilnmēness","waning_gibbous":"Dilstošs Gibbous","last_quarter":"Pēdējais ceturksnis","waning_crescent":"Dilstošs pusmēness"},"events_list":{"march_equinox":"marta ekvinokcija","june_solstice":"jūnija saulgrieži","september_equinox":"Septembra ekvinokcija","december_solstice":"decembra saulgrieži","quadrantids":"Kvadrantīdas","lyrids":"Lirīdas","eta_aquariids":"Eta Aquariids","perseids":"Perseīdas","orionids":"Orionīdi","leonids":"Leonīds","geminids":"Geminids","ursids":"Ursids"}},"mk":{"title":"3D астрономска опсерваторија","sun":"Сонцето","moon":"Месечината","aurora":"Прогноза на Аурора","events":"Астрономски настани","elevation":"Висина","illumination":"Осветлен","kp_index":"Кп Индекс","aurora_low":"Ниско (тивко)","aurora_moderate":"Умерено (Високи географски широчини)","aurora_high":"Високи (средни ширини)","aurora_storm":"Геомагнетна бура!","today":"Денеска!","in_days_one":"за {days} ден","in_days_other":"за {days} дена","reset_view":"Ресетирај го приказот","auto_rotate":"Ротирај","loading_3d":"Се вчитуваат 3D модели...","webgl_error":"Three.js / WebGL е недостапен. Инсталирајте го Shared Three.js Resource.","editor_title":"Наслов на картичката","editor_sun":"Сонце ентитет","editor_moon":"Месечина (опционално)","editor_aurora":"Aurora / Kp Entity (изборно)","editor_kp_demo":"Демо Kp индекс (0-9)","editor_rotate":"Автоматска ротација на сцената","editor_events":"Прикажи астрономски настани","phases":{"new_moon":"млада месечина","waxing_crescent":"Депилација полумесечина","first_quarter":"Прв квартал","waxing_gibbous":"Депилација на Gibbous","full_moon":"Полна месечина","waning_gibbous":"Вининг Гибус","last_quarter":"Последна четвртина","waning_crescent":"Слабена полумесечина"},"events_list":{"march_equinox":"Мартовска рамноденица","june_solstice":"Јунска краткоденица","september_equinox":"Септемвриска рамноденица","december_solstice":"Декемвриска краткоденица","quadrantids":"Квадрантиди","lyrids":"Лириди","eta_aquariids":"Eta Aquariids","perseids":"Персеиди","orionids":"Ориониди","leonids":"Леониди","geminids":"Геминиди","ursids":"Урсиди"}},"ml":{"title":"3D ജ്യോതിശാസ്ത്ര നിരീക്ഷണാലയം","sun":"സൂര്യൻ","moon":"ചന്ദ്രൻ","aurora":"അറോറ പ്രവചനം","events":"ജ്യോതിശാസ്ത്ര സംഭവങ്ങൾ","elevation":"എലവേഷൻ","illumination":"പ്രകാശിച്ചു","kp_index":"കെപി സൂചിക","aurora_low":"താഴ്ന്നത് (ശാന്തം)","aurora_moderate":"മിതമായ (ഉയർന്ന അക്ഷാംശങ്ങൾ)","aurora_high":"ഉയർന്ന (മധ്യ അക്ഷാംശങ്ങൾ)","aurora_storm":"ഭൂകാന്തിക കൊടുങ്കാറ്റ്!","today":"ഇന്ന്!","in_days_one":"{days} ദിവസത്തിനുള്ളിൽ","in_days_other":"{days} ദിവസത്തിനുള്ളിൽ","reset_view":"കാഴ്ച പുനഃസജ്ജമാക്കുക","auto_rotate":"തിരിക്കുക","loading_3d":"3D മോഡലുകൾ ലോഡ് ചെയ്യുന്നു...","webgl_error":"Three.js / WebGL ലഭ്യമല്ല. പങ്കിട്ട Three.js റിസോഴ്‌സ് ഇൻസ്റ്റാൾ ചെയ്യുക.","editor_title":"കാർഡ് ശീർഷകം","editor_sun":"സൺ എൻ്റിറ്റി","editor_moon":"മൂൺ എൻ്റിറ്റി (ഓപ്ഷണൽ)","editor_aurora":"അറോറ / കെപി എൻ്റിറ്റി (ഓപ്ഷണൽ)","editor_kp_demo":"ഡെമോ കെപി സൂചിക (0-9)","editor_rotate":"സ്വയമേവ തിരിയുന്ന രംഗം","editor_events":"ജ്യോതിശാസ്ത്ര സംഭവങ്ങൾ കാണിക്കുക","phases":{"new_moon":"അമാവാസി","waxing_crescent":"വാക്സിംഗ് ക്രസൻ്റ്","first_quarter":"ആദ്യ പാദം","waxing_gibbous":"വാക്സിംഗ് ഗിബ്ബസ്","full_moon":"പൂർണ്ണ ചന്ദ്രൻ","waning_gibbous":"ക്ഷയിച്ചുപോകുന്ന ഗിബ്ബസ്","last_quarter":"അവസാന പാദം","waning_crescent":"ക്ഷയിക്കുന്ന ചന്ദ്രക്കല"},"events_list":{"march_equinox":"മാർച്ച് വിഷുദിനം","june_solstice":"ജൂൺ അറുതി","september_equinox":"സെപ്റ്റംബർ വിഷുദിനം","december_solstice":"ഡിസംബർ സോളിസ്റ്റിസ്","quadrantids":"ചതുർഭുജങ്ങൾ","lyrids":"ലിറിഡുകൾ","eta_aquariids":"ഈറ്റ അക്വാറിഡുകൾ","perseids":"പെർസീഡ്സ്","orionids":"ഓറിയോണിഡുകൾ","leonids":"ലിയോണിഡുകൾ","geminids":"ജെമിനിഡുകൾ","ursids":"ഉർസിഡുകൾ"}},"nb":{"title":"3D astronomisk observatorium","sun":"Sol","moon":"Måne","aurora":"Aurora-varsel","events":"Astronomiske hendelser","elevation":"Høyde","illumination":"Opplyst","kp_index":"Kp-indeks","aurora_low":"Lav (stille)","aurora_moderate":"Moderat (høye breddegrader)","aurora_high":"Høy (mellom breddegrader)","aurora_storm":"Geomagnetisk storm!","today":"I dag!","in_days_one":"på {days} dag","in_days_other":"på {days} dager","reset_view":"Tilbakestill visning","auto_rotate":"Roter","loading_3d":"Laster 3D-modeller ...","webgl_error":"Three.js / WebGL utilgjengelig. Installer Shared Three.js Resource.","editor_title":"Korttittel","editor_sun":"Sun Entity","editor_moon":"Måneenhet (valgfritt)","editor_aurora":"Aurora / Kp Entity (valgfritt)","editor_kp_demo":"Demo Kp-indeks (0-9)","editor_rotate":"Auto-roter scene","editor_events":"Vis astronomiske begivenheter","phases":{"new_moon":"Nymåne","waxing_crescent":"Voksende halvmåne","first_quarter":"Første kvartal","waxing_gibbous":"Voksende Gibbous","full_moon":"Fullmåne","waning_gibbous":"Avtagende Gibbous","last_quarter":"Siste kvartal","waning_crescent":"Avtagende halvmåne"},"events_list":{"march_equinox":"Mars jevndøgn","june_solstice":"juni solverv","september_equinox":"Septemberjevndøgn","december_solstice":"desembersolverv","quadrantids":"Quadrantider","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseider","orionids":"Orionider","leonids":"Leonider","geminids":"Geminider","ursids":"Ursider"}},"nl":{"title":"3D Astronomisch Observatorium","sun":"Zon","moon":"Maan","aurora":"Aurora-voorspelling","events":"Astronomische gebeurtenissen","elevation":"Hoogte","illumination":"Verlicht","kp_index":"Kp-index","aurora_low":"Laag (stil)","aurora_moderate":"Matig (hoge breedtegraden)","aurora_high":"Hoog (gemiddelde breedtegraden)","aurora_storm":"Geomagnetische storm!","today":"Vandaag!","in_days_one":"binnen {days} dag","in_days_other":"binnen {days} dagen","reset_view":"Weergave opnieuw instellen","auto_rotate":"Draaien","loading_3d":"3D-modellen laden...","webgl_error":"Three.js / WebGL niet beschikbaar. Installeer de gedeelde Three.js-bron.","editor_title":"Kaarttitel","editor_sun":"Zon entiteit","editor_moon":"Maanentiteit (optioneel)","editor_aurora":"Aurora / Kp-entiteit (optioneel)","editor_kp_demo":"Demo Kp-index (0-9)","editor_rotate":"Scène automatisch roteren","editor_events":"Astronomische gebeurtenissen weergeven","phases":{"new_moon":"Nieuwe Maan","waxing_crescent":"Wassende halve maan","first_quarter":"Eerste kwartaal","waxing_gibbous":"Gibbous in de was zetten","full_moon":"Volle Maan","waning_gibbous":"Afnemende Gibbous","last_quarter":"Laatste kwartaal","waning_crescent":"Afnemende halve maan"},"events_list":{"march_equinox":"Maart Equinox","june_solstice":"Juni zonnewende","september_equinox":"September-Equinox","december_solstice":"De zonnewende van december","quadrantids":"Kwadranten","lyrids":"Lyriden","eta_aquariids":"Eta Aquariden","perseids":"Perseïden","orionids":"Orioniden","leonids":"Leoniden","geminids":"Geminiden","ursids":"Ursiden"}},"nn":{"title":"3D Astronomical Observatory","sun":"Sun","moon":"Moon","aurora":"Aurora Forecast","events":"Astronomical Events","elevation":"Elevation","illumination":"Illuminated","kp_index":"Kp Index","aurora_low":"Low (Quiet)","aurora_moderate":"Moderate (High Latitudes)","aurora_high":"High (Mid Latitudes)","aurora_storm":"Geomagnetic Storm!","today":"Today!","in_days_one":"in {days} day","in_days_other":"in {days} days","reset_view":"Reset View","auto_rotate":"Rotate","loading_3d":"Loading 3D models...","webgl_error":"Three.js / WebGL unavailable. Install Shared Three.js Resource.","editor_title":"Card Title","editor_sun":"Sun Entity","editor_moon":"Moon Entity (optional)","editor_aurora":"Aurora / Kp Entity (optional)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Auto-Rotate Scene","editor_events":"Show Astronomical Events","phases":{"new_moon":"New Moon","waxing_crescent":"Waxing Crescent","first_quarter":"First Quarter","waxing_gibbous":"Waxing Gibbous","full_moon":"Full Moon","waning_gibbous":"Waning Gibbous","last_quarter":"Last Quarter","waning_crescent":"Waning Crescent"},"events_list":{"march_equinox":"March Equinox","june_solstice":"June Solstice","september_equinox":"September Equinox","december_solstice":"December Solstice","quadrantids":"Quadrantids","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orionids","leonids":"Leonids","geminids":"Geminids","ursids":"Ursids"}},"pl":{"title":"Obserwatorium Astronomiczne 3D","sun":"niedziela","moon":"Księżyc","aurora":"Prognoza zorzy","events":"Wydarzenia astronomiczne","elevation":"Elewacja","illumination":"Oświetlony","kp_index":"Indeks Kp","aurora_low":"Niski (cichy)","aurora_moderate":"Umiarkowane (wysokie szerokości geograficzne)","aurora_high":"Wysokie (średnie szerokości geograficzne)","aurora_storm":"Burza geomagnetyczna!","today":"Dzisiaj!","in_days_one":"w {days} dzień","in_days_other":"za {days} dni","reset_view":"Zresetuj widok","auto_rotate":"Obróć","loading_3d":"Ładowanie modeli 3D...","webgl_error":"Three.js / WebGL niedostępne. Zainstaluj udostępniony zasób Three.js.","editor_title":"Tytuł karty","editor_sun":"Istota Słońca","editor_moon":"Istota Księżycowa (opcjonalnie)","editor_aurora":"Jednostka Aurora / Kp (opcjonalnie)","editor_kp_demo":"Indeks demonstracyjnego Kp (0-9)","editor_rotate":"Automatyczne obracanie sceny","editor_events":"Pokaż wydarzenia astronomiczne","phases":{"new_moon":"Księżyc w nowiu","waxing_crescent":"Woskujący Półksiężyc","first_quarter":"Pierwsza kwarta","waxing_gibbous":"Woskowanie Gibbousa","full_moon":"Pełnia Księżyca","waning_gibbous":"Ubywający Gibbous","last_quarter":"Ostatni kwartał","waning_crescent":"Ubywający Półksiężyc"},"events_list":{"march_equinox":"Równonoc marcowa","june_solstice":"Przesilenie czerwcowe","september_equinox":"Równonoc wrześniowa","december_solstice":"Przesilenie grudniowe","quadrantids":"Kwadrantydy","lyrids":"Lirydy","eta_aquariids":"Eta Akwarydy","perseids":"Perseidy","orionids":"Orionidy","leonids":"Leonidy","geminids":"Geminidy","ursids":"Ursydy"}},"pt-BR":{"title":"Observatório Astronômico 3D","sun":"Sol","moon":"Lua","aurora":"Previsão Aurora","events":"Eventos Astronômicos","elevation":"Elevação","illumination":"Iluminado","kp_index":"Índice Kp","aurora_low":"Baixo (silencioso)","aurora_moderate":"Moderado (altas latitudes)","aurora_high":"Alto (latitudes médias)","aurora_storm":"Tempestade Geomagnética!","today":"Hoje!","in_days_one":"em {days} dia","in_days_other":"em {days} dias","reset_view":"Redefinir visualização","auto_rotate":"Girar","loading_3d":"Carregando modelos 3D...","webgl_error":"Three.js/WebGL indisponível. Instale o recurso Three.js compartilhado.","editor_title":"Título do cartão","editor_sun":"Entidade Sol","editor_moon":"Entidade Lunar (opcional)","editor_aurora":"Entidade Aurora/Kp (opcional)","editor_kp_demo":"Índice Kp de demonstração (0-9)","editor_rotate":"Cena de rotação automática","editor_events":"Mostrar eventos astronômicos","phases":{"new_moon":"Lua Nova","waxing_crescent":"Crescente Crescente","first_quarter":"Primeiro Trimestre","waxing_gibbous":"Depilação Gibosa","full_moon":"Lua Cheia","waning_gibbous":"Minguante Giboso","last_quarter":"Último trimestre","waning_crescent":"Crescente Minguante"},"events_list":{"march_equinox":"Equinócio de março","june_solstice":"Solstício de junho","september_equinox":"Equinócio de setembro","december_solstice":"Solstício de dezembro","quadrantids":"Quadrântidas","lyrids":"Líridas","eta_aquariids":"Eta Aquarídeos","perseids":"Perseidas","orionids":"Orionidas","leonids":"Leônidas","geminids":"Geminídeos","ursids":"Úrsidas"}},"pt":{"title":"Observatório Astronômico 3D","sun":"Sol","moon":"Lua","aurora":"Previsão Aurora","events":"Eventos Astronômicos","elevation":"Elevação","illumination":"Iluminado","kp_index":"Índice Kp","aurora_low":"Baixo (silencioso)","aurora_moderate":"Moderado (altas latitudes)","aurora_high":"Alto (latitudes médias)","aurora_storm":"Tempestade Geomagnética!","today":"Hoje!","in_days_one":"em {days} dia","in_days_other":"em {days} dias","reset_view":"Redefinir visualização","auto_rotate":"Girar","loading_3d":"Carregando modelos 3D...","webgl_error":"Three.js/WebGL indisponível. Instale o recurso Three.js compartilhado.","editor_title":"Título do cartão","editor_sun":"Entidade Sol","editor_moon":"Entidade Lunar (opcional)","editor_aurora":"Entidade Aurora/Kp (opcional)","editor_kp_demo":"Índice Kp de demonstração (0-9)","editor_rotate":"Cena de rotação automática","editor_events":"Mostrar eventos astronômicos","phases":{"new_moon":"Lua Nova","waxing_crescent":"Crescente Crescente","first_quarter":"Primeiro Trimestre","waxing_gibbous":"Depilação Gibosa","full_moon":"Lua Cheia","waning_gibbous":"Minguante Giboso","last_quarter":"Último trimestre","waning_crescent":"Crescente Minguante"},"events_list":{"march_equinox":"Equinócio de março","june_solstice":"Solstício de junho","september_equinox":"Equinócio de setembro","december_solstice":"Solstício de dezembro","quadrantids":"Quadrântidas","lyrids":"Líridas","eta_aquariids":"Eta Aquarídeos","perseids":"Perseidas","orionids":"Orionidas","leonids":"Leônidas","geminids":"Geminídeos","ursids":"Úrsidas"}},"ro":{"title":"Observatorul Astronomic 3D","sun":"soare","moon":"Luna","aurora":"Prognoza Aurora","events":"Evenimente Astronomice","elevation":"Altitudinea","illumination":"Iluminat","kp_index":"Indicele Kp","aurora_low":"Scăzut (liniștit)","aurora_moderate":"Moderat (latitudini mari)","aurora_high":"Ridicat (latitudini medii)","aurora_storm":"Furtună Geomagnetică!","today":"Astăzi!","in_days_one":"in {days} zi","in_days_other":"in {days} zile","reset_view":"Resetați vizualizarea","auto_rotate":"Rotiți","loading_3d":"Se încarcă modelele 3D...","webgl_error":"Three.js/WebGL indisponibil. Instalați resursa partajată Three.js.","editor_title":"Titlul cardului","editor_sun":"Entitatea Soarelui","editor_moon":"Entitate lunară (opțional)","editor_aurora":"Aurora / Entitatea Kp (opțional)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Rotire automată scenă","editor_events":"Afișează evenimente astronomice","phases":{"new_moon":"Lună Nouă","waxing_crescent":"Semiluna în ceară","first_quarter":"Primul trimestru","waxing_gibbous":"Gibos în ceară","full_moon":"Lună Plină","waning_gibbous":"Waning Gibbous","last_quarter":"Ultimul trimestru","waning_crescent":"Semiluna în scădere"},"events_list":{"march_equinox":"Echinocțiul din martie","june_solstice":"Solstițiul de iunie","september_equinox":"Echinocțiul din septembrie","december_solstice":"Solstițiul de decembrie","quadrantids":"Padrantide","lyrids":"Liride","eta_aquariids":"Eta Aquariids","perseids":"Perseidele","orionids":"Orionidele","leonids":"Leonidele","geminids":"Geminide","ursids":"Ursids"}},"ru":{"title":"3D астрономическая обсерватория","sun":"Солнце","moon":"Луна","aurora":"Прогноз Авроры","events":"Астрономические события","elevation":"Высота","illumination":"с подсветкой","kp_index":"Индекс КП","aurora_low":"Низкий (Тихий)","aurora_moderate":"Умеренный (высокие широты)","aurora_high":"Высокий (Средние широты)","aurora_storm":"Геомагнитная буря!","today":"Сегодня!","in_days_one":"через {days} день","in_days_other":"через {days} дней","reset_view":"Сбросить вид","auto_rotate":"Поворот","loading_3d":"Загрузка 3D-моделей...","webgl_error":"Three.js/WebGL недоступен. Установите общий ресурс Three.js.","editor_title":"Название карты","editor_sun":"Солнечная сущность","editor_moon":"Лунная сущность (необязательно)","editor_aurora":"Аврора / КП Сущность (необязательно)","editor_kp_demo":"Демо-индекс Kp (0-9)","editor_rotate":"Автоповорот сцены","editor_events":"Показать астрономические события","phases":{"new_moon":"Новолуние","waxing_crescent":"Растущий полумесяц","first_quarter":"Первый квартал","waxing_gibbous":"Растущая луна","full_moon":"Полнолуние","waning_gibbous":"Убывающая Луна","last_quarter":"Последний квартал","waning_crescent":"Убывающий полумесяц"},"events_list":{"march_equinox":"Мартовское равноденствие","june_solstice":"Июньское солнцестояние","september_equinox":"Сентябрьское равноденствие","december_solstice":"Декабрьское солнцестояние","quadrantids":"Квадрантиды","lyrids":"Лириды","eta_aquariids":"Эта-Акварииды","perseids":"Персеиды","orionids":"Ориониды","leonids":"Леониды","geminids":"Геминиды","ursids":"Урсиды"}},"sk":{"title":"3D astronomické observatórium","sun":"Slnko","moon":"Mesiac","aurora":"Predpoveď Aurory","events":"Astronomické udalosti","elevation":"Nadmorská výška","illumination":"Osvetlené","kp_index":"Kp index","aurora_low":"Nízka (tichá)","aurora_moderate":"Stredné (veľké zemepisné šírky)","aurora_high":"Vysoká (stredné zemepisné šírky)","aurora_storm":"Geomagnetická búrka!","today":"Dnes!","in_days_one":"za {days} deň","in_days_other":"za {days} dní","reset_view":"Obnoviť zobrazenie","auto_rotate":"Otočiť","loading_3d":"Načítavajú sa 3D modely...","webgl_error":"Three.js / WebGL nie je k dispozícii. Nainštalujte zdieľaný zdroj Three.js.","editor_title":"Názov karty","editor_sun":"Slnečná entita","editor_moon":"Mesačná entita (voliteľné)","editor_aurora":"Entita Aurora / Kp (voliteľné)","editor_kp_demo":"Demo Kp Index (0-9)","editor_rotate":"Automaticky otáčať scénu","editor_events":"Zobraziť astronomické udalosti","phases":{"new_moon":"Nový Mesiac","waxing_crescent":"Voskový polmesiac","first_quarter":"Prvý štvrťrok","waxing_gibbous":"Voskovanie Gibbous","full_moon":"Spln mesiaca","waning_gibbous":"Ubúdajúci Gibbous","last_quarter":"Posledný štvrťrok","waning_crescent":"Ubúdajúci polmesiac"},"events_list":{"march_equinox":"Marcová rovnodennosť","june_solstice":"Júnový slnovrat","september_equinox":"Septembrová rovnodennosť","december_solstice":"Decembrový slnovrat","quadrantids":"Kvadrantidy","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perzeidy","orionids":"Orionidy","leonids":"Leonidy","geminids":"Geminidy","ursids":"Ursidy"}},"sl":{"title":"3D astronomski observatorij","sun":"sonce","moon":"Luna","aurora":"Napoved Aurora","events":"Astronomski dogodki","elevation":"Nadmorska višina","illumination":"Osvetljen","kp_index":"Indeks Kp","aurora_low":"Nizko (tiho)","aurora_moderate":"Zmerno (visoke zemljepisne širine)","aurora_high":"Visoko (srednje zemljepisne širine)","aurora_storm":"Geomagnetna nevihta!","today":"Danes!","in_days_one":"v {days} dnevu","in_days_other":"v {days} dneh","reset_view":"Ponastavi pogled","auto_rotate":"Zasukaj","loading_3d":"Nalaganje 3D modelov ...","webgl_error":"Three.js / WebGL ni na voljo. Namestite skupni vir Three.js.","editor_title":"Naslov kartice","editor_sun":"Sončna entiteta","editor_moon":"Moon Entity (neobvezno)","editor_aurora":"Aurora / Kp entiteta (neobvezno)","editor_kp_demo":"Demo Kp indeks (0-9)","editor_rotate":"Samodejno zasukaj prizor","editor_events":"Prikaži astronomske dogodke","phases":{"new_moon":"Nova luna","waxing_crescent":"Rastoči polmesec","first_quarter":"Prva četrtina","waxing_gibbous":"Voskanje Gibbous","full_moon":"polna luna","waning_gibbous":"Pojemajoči Gibbous","last_quarter":"Zadnja četrtina","waning_crescent":"Padajoči polmesec"},"events_list":{"march_equinox":"Marčevsko enakonočje","june_solstice":"junijski solsticij","september_equinox":"septembrsko enakonočje","december_solstice":"decembrski solsticij","quadrantids":"Kvadrantidi","lyrids":"Liridi","eta_aquariids":"Eta Aquariids","perseids":"Perzeidi","orionids":"Orionidi","leonids":"Leonidi","geminids":"Geminidi","ursids":"Ursidi"}},"sr-Latn":{"title":"3Д астрономска опсерваторија","sun":"Сун","moon":"Месец","aurora":"Аурора Форецаст","events":"Астрономски догађаји","elevation":"Елеватион","illumination":"Илуминатед","kp_index":"Кп Индек","aurora_low":"ниско (тихо)","aurora_moderate":"умерено (високе географске ширине)","aurora_high":"Високе (средње географске ширине)","aurora_storm":"Геомагнетна олуја!","today":"Данас!","in_days_one":"за {days} дан","in_days_other":"за {days} дана","reset_view":"Ресетујте приказ","auto_rotate":"Ротирај","loading_3d":"Учитавање 3Д модела...","webgl_error":"Тхрее.јс / ВебГЛ недоступан. Инсталирајте Схаред Тхрее.јс ресурс.","editor_title":"Наслов картице","editor_sun":"Сун Ентити","editor_moon":"Месечев ентитет (опционо)","editor_aurora":"Аурора / Кп Ентитет (опционо)","editor_kp_demo":"Демо Кп индекс (0-9)","editor_rotate":"Аутоматско ротирање сцене","editor_events":"Прикажи астрономске догађаје","phases":{"new_moon":"Млад Месец","waxing_crescent":"Вакинг Цресцент","first_quarter":"Фирст Куартер","waxing_gibbous":"Вакинг Гиббоус","full_moon":"Фулл Моон","waning_gibbous":"Ванинг Гиббоус","last_quarter":"Ласт Куартер","waning_crescent":"Ванинг Цресцент"},"events_list":{"march_equinox":"Мартовски еквиноциј","june_solstice":"јунски солстициј","september_equinox":"септембарска равнодневица","december_solstice":"децембарски солстициј","quadrantids":"Квадрантиди","lyrids":"Лиридс","eta_aquariids":"Ета Акуариидс","perseids":"Персеиди","orionids":"Орионидс","leonids":"Леониди","geminids":"Геминиди","ursids":"Урсиди"}},"sr":{"title":"3Д астрономска опсерваторија","sun":"Сун","moon":"Месец","aurora":"Аурора Форецаст","events":"Астрономски догађаји","elevation":"Елеватион","illumination":"Илуминатед","kp_index":"Кп Индек","aurora_low":"ниско (тихо)","aurora_moderate":"Умерено (високе географске ширине)","aurora_high":"Високе (средње географске ширине)","aurora_storm":"Геомагнетна олуја!","today":"Данас!","in_days_one":"за {days} дан","in_days_other":"за {days} дана","reset_view":"Ресетујте приказ","auto_rotate":"Ротирај","loading_3d":"Учитавање 3Д модела...","webgl_error":"Тхрее.јс / ВебГЛ недоступан. Инсталирајте Схаред Тхрее.јс ресурс.","editor_title":"Наслов картице","editor_sun":"Сун Ентити","editor_moon":"Месечев ентитет (опционо)","editor_aurora":"Аурора / Кп Ентитет (опционо)","editor_kp_demo":"Демо Кп индекс (0-9)","editor_rotate":"Аутоматско ротирање сцене","editor_events":"Прикажи астрономске догађаје","phases":{"new_moon":"Млад Месец","waxing_crescent":"Вакинг Цресцент","first_quarter":"Фирст Куартер","waxing_gibbous":"Вакинг Гиббоус","full_moon":"Фулл Моон","waning_gibbous":"Ванинг Гиббоус","last_quarter":"Ласт Куартер","waning_crescent":"Ванинг Цресцент"},"events_list":{"march_equinox":"Мартовски еквиноциј","june_solstice":"јунски солстициј","september_equinox":"септембарска равнодневица","december_solstice":"децембарски солстициј","quadrantids":"Квадрантиди","lyrids":"Лиридс","eta_aquariids":"Ета Акуариидс","perseids":"Персеиди","orionids":"Орионидс","leonids":"Леониди","geminids":"Геминиди","ursids":"Урсиди"}},"sv":{"title":"Astronomiskt observatorium i 3D","sun":"Sol","moon":"Månen","aurora":"Aurora prognos","events":"Astronomiska händelser","elevation":"Höjd","illumination":"Upplyst","kp_index":"Kp Index","aurora_low":"Låg (tyst)","aurora_moderate":"Måttlig (höga breddgrader)","aurora_high":"Hög (Mellan breddgrader)","aurora_storm":"Geomagnetisk storm!","today":"I dag!","in_days_one":"på {days} dag","in_days_other":"på {days} dagar","reset_view":"Återställ vy","auto_rotate":"Rotera","loading_3d":"Laddar 3D-modeller...","webgl_error":"Three.js / WebGL inte tillgänglig. Installera Shared Three.js Resource.","editor_title":"Korttitel","editor_sun":"Sun Entity","editor_moon":"Moon Entity (valfritt)","editor_aurora":"Aurora / Kp Entity (valfritt)","editor_kp_demo":"Demo Kp-index (0-9)","editor_rotate":"Auto-rotera scen","editor_events":"Visa astronomiska händelser","phases":{"new_moon":"Nymåne","waxing_crescent":"Vaxande Crescent","first_quarter":"Första kvartalet","waxing_gibbous":"Vaxande Gibbous","full_moon":"Fullmåne","waning_gibbous":"Avtagande Gibbous","last_quarter":"Sista kvartalet","waning_crescent":"Avtagande halvmåne"},"events_list":{"march_equinox":"Mars dagjämning","june_solstice":"juni solståndet","september_equinox":"Septemberdagjämning","december_solstice":"December solståndet","quadrantids":"Kvadrantider","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseider","orionids":"Orionider","leonids":"Leonider","geminids":"Tvillingarna","ursids":"Ursids"}},"ta":{"title":"3D வானியல் ஆய்வுக்கூடம்","sun":"சூரியன்","moon":"சந்திரன்","aurora":"அரோரா முன்னறிவிப்பு","events":"வானியல் நிகழ்வுகள்","elevation":"உயரம்","illumination":"ஒளிரும்","kp_index":"கேபி இன்டெக்ஸ்","aurora_low":"குறைந்த (அமைதியான)","aurora_moderate":"மிதமான (உயர் அட்சரேகைகள்)","aurora_high":"உயர் (மத்திய அட்சரேகைகள்)","aurora_storm":"புவி காந்தப் புயல்!","today":"இன்று!","in_days_one":"{days} நாளில்","in_days_other":"{days} நாட்களில்","reset_view":"பார்வையை மீட்டமைக்கவும்","auto_rotate":"சுழற்று","loading_3d":"3D மாடல்களை ஏற்றுகிறது...","webgl_error":"Three.js / WebGL கிடைக்கவில்லை. பகிர்ந்த Three.js ஆதாரத்தை நிறுவவும்.","editor_title":"அட்டை தலைப்பு","editor_sun":"சூரிய நிறுவனம்","editor_moon":"மூன் என்டிட்டி (விரும்பினால்)","editor_aurora":"அரோரா / கேபி நிறுவனம் (விரும்பினால்)","editor_kp_demo":"டெமோ கேபி இன்டெக்ஸ் (0-9)","editor_rotate":"தானாகச் சுழலும் காட்சி","editor_events":"வானியல் நிகழ்வுகளைக் காட்டு","phases":{"new_moon":"அமாவாசை","waxing_crescent":"வளர்பிறை பிறை","first_quarter":"முதல் காலாண்டு","waxing_gibbous":"வளர்பிறை கிப்பஸ்","full_moon":"முழு நிலவு","waning_gibbous":"வானிங் கிப்பஸ்","last_quarter":"கடைசி காலாண்டு","waning_crescent":"மறையும் பிறை"},"events_list":{"march_equinox":"மார்ச் உத்தராயணம்","june_solstice":"ஜூன் சங்கிராந்தி","september_equinox":"செப்டம்பர் உத்தராயணம்","december_solstice":"டிசம்பர் சங்கிராந்தி","quadrantids":"குவாட்ரான்டிட்ஸ்","lyrids":"லிரிட்ஸ்","eta_aquariids":"எட்டா அக்வாரிட்ஸ்","perseids":"பெர்சீட்ஸ்","orionids":"ஓரியானிட்ஸ்","leonids":"லியோனிட்ஸ்","geminids":"ஜெமினிட்ஸ்","ursids":"உர்சிட்ஸ்"}},"te":{"title":"3D ఖగోళ అబ్జర్వేటరీ","sun":"సూర్యుడు","moon":"చంద్రుడు","aurora":"అరోరా సూచన","events":"ఖగోళ సంఘటనలు","elevation":"ఎలివేషన్","illumination":"ప్రకాశవంతమైంది","kp_index":"Kp సూచిక","aurora_low":"తక్కువ (నిశ్శబ్దంగా)","aurora_moderate":"మధ్యస్థ (అధిక అక్షాంశాలు)","aurora_high":"అధిక (మధ్య అక్షాంశాలు)","aurora_storm":"భూ అయస్కాంత తుఫాను!","today":"ఈరోజు!","in_days_one":"{days} రోజులో","in_days_other":"{days} రోజుల్లో","reset_view":"వీక్షణను రీసెట్ చేయండి","auto_rotate":"తిప్పండి","loading_3d":"3D మోడల్‌లను లోడ్ చేస్తోంది...","webgl_error":"Three.js / WebGL అందుబాటులో లేదు. షేర్డ్ Three.js రిసోర్స్‌ని ఇన్‌స్టాల్ చేయండి.","editor_title":"కార్డ్ శీర్షిక","editor_sun":"సన్ ఎంటిటీ","editor_moon":"మూన్ ఎంటిటీ (ఐచ్ఛికం)","editor_aurora":"అరోరా / Kp ఎంటిటీ (ఐచ్ఛికం)","editor_kp_demo":"డెమో Kp సూచిక (0-9)","editor_rotate":"ఆటో-రొటేట్ సీన్","editor_events":"ఖగోళ సంఘటనలను చూపించు","phases":{"new_moon":"అమావాస్య","waxing_crescent":"వాక్సింగ్ చంద్రవంక","first_quarter":"మొదటి త్రైమాసికం","waxing_gibbous":"వాక్సింగ్ గిబ్బస్","full_moon":"పౌర్ణమి","waning_gibbous":"క్షీణిస్తున్న గిబ్బస్","last_quarter":"చివరి త్రైమాసికం","waning_crescent":"క్షీణిస్తున్న చంద్రవంక"},"events_list":{"march_equinox":"మార్చి విషువత్తు","june_solstice":"జూన్ అయనాంతం","september_equinox":"సెప్టెంబర్ విషువత్తు","december_solstice":"డిసెంబర్ అయనాంతం","quadrantids":"క్వాడ్రాంటిడ్స్","lyrids":"లిరిడ్స్","eta_aquariids":"ఎటా అక్వేరిడ్స్","perseids":"పెర్సీడ్స్","orionids":"ఓరియోనిడ్స్","leonids":"లియోనిడ్స్","geminids":"జెమినిడ్స్","ursids":"ఉర్సిడ్స్"}},"th":{"title":"หอดูดาวดาราศาสตร์ 3 มิติ","sun":"อาทิตย์","moon":"ดวงจันทร์","aurora":"พยากรณ์แสงออโรร่า","events":"เหตุการณ์ทางดาราศาสตร์","elevation":"ระดับความสูง","illumination":"สว่างไสว","kp_index":"ดัชนีเคพี","aurora_low":"ต่ำ (เงียบ)","aurora_moderate":"ปานกลาง (ละติจูดสูง)","aurora_high":"สูง (ละติจูดกลาง)","aurora_storm":"พายุแม่เหล็กโลก!","today":"วันนี้!","in_days_one":"ใน {days} วัน","in_days_other":"ภายใน {days} วัน","reset_view":"รีเซ็ตมุมมอง","auto_rotate":"หมุน","loading_3d":"กำลังโหลดโมเดล 3 มิติ...","webgl_error":"Three.js / WebGL ไม่พร้อมใช้งาน ติดตั้งทรัพยากร Three.js ที่ใช้ร่วมกัน","editor_title":"ชื่อการ์ด","editor_sun":"เอนทิตีดวงอาทิตย์","editor_moon":"เอนทิตีดวงจันทร์ (ไม่บังคับ)","editor_aurora":"เอนทิตี Aurora / Kp (ไม่บังคับ)","editor_kp_demo":"ดัชนี Kp สาธิต (0-9)","editor_rotate":"หมุนฉากอัตโนมัติ","editor_events":"แสดงเหตุการณ์ทางดาราศาสตร์","phases":{"new_moon":"นิวมูน","waxing_crescent":"แว็กซ์เสี้ยว","first_quarter":"ไตรมาสแรก","waxing_gibbous":"แว็กซ์ Gibbous","full_moon":"พระจันทร์เต็มดวง","waning_gibbous":"จางหายไป Gibbous","last_quarter":"ไตรมาสที่แล้ว","waning_crescent":"จันทร์เสี้ยวข้างแรม"},"events_list":{"march_equinox":"วันวสันตวิษุวัตเดือนมีนาคม","june_solstice":"มิถุนายนอายัน","september_equinox":"วันวสันตวิษุวัตเดือนกันยายน","december_solstice":"ครีษมายัน","quadrantids":"ควอแดรนติด","lyrids":"ไลริดส์","eta_aquariids":"Eta Aquariids","perseids":"เพอร์ไซด์","orionids":"โอไรโอนิดส์","leonids":"ลีโอนิดส์","geminids":"เจมินิดส์","ursids":"เออร์ซิด"}},"tr":{"title":"3D Astronomik Gözlemevi","sun":"Güneş","moon":"Ay","aurora":"Aurora Tahmini","events":"Astronomik Olaylar","elevation":"Yükseklik","illumination":"Aydınlatılmış","kp_index":"Kp Endeksi","aurora_low":"Düşük (Sessiz)","aurora_moderate":"Orta (Yüksek Enlemler)","aurora_high":"Yüksek (Orta Enlemler)","aurora_storm":"Jeomanyetik Fırtına!","today":"Bugün!","in_days_one":"{days} gün içinde","in_days_other":"{days} gün içinde","reset_view":"Görünümü Sıfırla","auto_rotate":"Döndür","loading_3d":"3D modeller yükleniyor...","webgl_error":"Three.js / WebGL kullanılamıyor. Paylaşılan Three.js Kaynağını yükleyin.","editor_title":"Kart Başlığı","editor_sun":"Güneş Varlığı","editor_moon":"Ay Varlığı (isteğe bağlı)","editor_aurora":"Aurora / Kp Varlığı (isteğe bağlı)","editor_kp_demo":"Demo Kp İndeksi (0-9)","editor_rotate":"Sahneyi Otomatik Döndür","editor_events":"Astronomik Olayları Göster","phases":{"new_moon":"Yeni Ay","waxing_crescent":"Ağda Hilal","first_quarter":"İlk Çeyrek","waxing_gibbous":"Ağdalı Kambur","full_moon":"Dolunay","waning_gibbous":"Zayıflayan Kambur Kambur","last_quarter":"Son Çeyrek","waning_crescent":"Azalan Hilal"},"events_list":{"march_equinox":"Mart Ekinoksu","june_solstice":"Haziran Gündönümü","september_equinox":"Eylül Ekinoksu","december_solstice":"Aralık Gündönümü","quadrantids":"Çeyrekler","lyrids":"Şarkı Sözleri","eta_aquariids":"Eta Akvaryumları","perseids":"Perseidler","orionids":"Orionidler","leonids":"Leonidler","geminids":"Geminidler","ursids":"Ursidler"}},"uk":{"title":"3D астрономічна обсерваторія","sun":"сонце","moon":"Місяць","aurora":"Прогноз Аврора","events":"Астрономічні події","elevation":"Висота","illumination":"Освітлений","kp_index":"Індекс Kp","aurora_low":"Низький (Тихий)","aurora_moderate":"Помірний (високі широти)","aurora_high":"Високі (середні широти)","aurora_storm":"Геомагнітна буря!","today":"Сьогодні!","in_days_one":"через {days} день","in_days_other":"через {days} днів","reset_view":"Скинути перегляд","auto_rotate":"Обертати","loading_3d":"Завантаження 3D-моделей...","webgl_error":"Three.js / WebGL недоступні. Встановіть спільний ресурс Three.js.","editor_title":"Назва картки","editor_sun":"Sun Entity","editor_moon":"Сутність місяця (необов'язково)","editor_aurora":"Aurora / Kp Entity (необов’язково)","editor_kp_demo":"Демонстраційний індекс Kp (0-9)","editor_rotate":"Автоматичне обертання сцени","editor_events":"Показати астрономічні події","phases":{"new_moon":"Молодик","waxing_crescent":"Зростаючий півмісяць","first_quarter":"Перша чверть","waxing_gibbous":"Восковий Гіббус","full_moon":"повний місяць","waning_gibbous":"Згасаючий Гіббус","last_quarter":"Остання чверть","waning_crescent":"Згасаючий півмісяць"},"events_list":{"march_equinox":"Березневе рівнодення","june_solstice":"Червневе сонцестояння","september_equinox":"Вересневе рівнодення","december_solstice":"Грудневе сонцестояння","quadrantids":"Квадрантиди","lyrids":"Ліриди","eta_aquariids":"Ета-Акваріди","perseids":"Персеїди","orionids":"Оріоніди","leonids":"Леоніди","geminids":"Гемініди","ursids":"Урсиди"}},"ur":{"title":"3D فلکیاتی آبزرویٹری","sun":"سورج","moon":"چاند","aurora":"ارورہ کی پیشن گوئی","events":"فلکیاتی واقعات","elevation":"بلندی","illumination":"روشن","kp_index":"کے پی انڈیکس","aurora_low":"کم (خاموش)","aurora_moderate":"اعتدال پسند (اعلی عرض بلد)","aurora_high":"ہائی (درمیانی عرض بلد)","aurora_storm":"جیو میگنیٹک طوفان!","today":"آج!","in_days_one":"{days} دن میں","in_days_other":"{days} دنوں میں","reset_view":"منظر کو دوبارہ ترتیب دیں۔","auto_rotate":"گھمائیں۔","loading_3d":"3D ماڈلز لوڈ ہو رہے ہیں...","webgl_error":"Three.js / WebGL دستیاب نہیں ہے۔ شیئرڈ تھری جے ایس ریسورس انسٹال کریں۔","editor_title":"کارڈ کا عنوان","editor_sun":"سورج کی ہستی","editor_moon":"چاند کی ہستی (اختیاری)","editor_aurora":"ارورہ / Kp ہستی (اختیاری)","editor_kp_demo":"ڈیمو Kp انڈیکس (0-9)","editor_rotate":"آٹو گھمائیں منظر","editor_events":"فلکیاتی واقعات دکھائیں۔","phases":{"new_moon":"نیا چاند","waxing_crescent":"ویکسنگ کریسنٹ","first_quarter":"پہلی سہ ماہی","waxing_gibbous":"Waxing Gibbous","full_moon":"پورا چاند","waning_gibbous":"Waning Gibbous","last_quarter":"آخری سہ ماہی","waning_crescent":"ڈھلتا ہوا کریسنٹ"},"events_list":{"march_equinox":"مارچ ایکوینوکس","june_solstice":"جون سولسٹیس","september_equinox":"ستمبر ایکوینوکس","december_solstice":"دسمبر سولسٹیس","quadrantids":"Quadrantids","lyrids":"Lyrids","eta_aquariids":"Eta Aquariids","perseids":"Perseids","orionids":"Orionids","leonids":"لیونیڈس","geminids":"Geminids","ursids":"Ursids"}},"vi":{"title":"Đài quan sát thiên văn 3D","sun":"mặt trời","moon":"mặt trăng","aurora":"Dự báo cực quang","events":"Sự kiện thiên văn","elevation":"Độ cao","illumination":"Chiếu sáng","kp_index":"Chỉ số Kp","aurora_low":"Thấp (Yên lặng)","aurora_moderate":"Trung bình (Vĩ độ cao)","aurora_high":"Cao (Vĩ độ trung bình)","aurora_storm":"Bão địa từ!","today":"Hôm nay!","in_days_one":"trong {days} ngày","in_days_other":"trong {days} ngày","reset_view":"Đặt lại chế độ xem","auto_rotate":"Xoay","loading_3d":"Đang tải mô hình 3D...","webgl_error":"Three.js/WebGL không có sẵn. Cài đặt tài nguyên Three.js được chia sẻ.","editor_title":"Tiêu đề thẻ","editor_sun":"Thực thể mặt trời","editor_moon":"Thực thể Mặt trăng (tùy chọn)","editor_aurora":"Thực thể Aurora / Kp (tùy chọn)","editor_kp_demo":"Chỉ số Kp demo (0-9)","editor_rotate":"Tự động xoay cảnh","editor_events":"Hiển thị các sự kiện thiên văn","phases":{"new_moon":"Trăng non","waxing_crescent":"Lưỡi liềm sáp","first_quarter":"Quý I","waxing_gibbous":"tẩy lông vượn","full_moon":"Trăng tròn","waning_gibbous":"vượn suy yếu","last_quarter":"Quý trước","waning_crescent":"Lưỡi liềm suy yếu"},"events_list":{"march_equinox":"Equinox tháng ba","june_solstice":"ngày hạ chí","september_equinox":"Equinox tháng chín","december_solstice":"ngày hạ chí","quadrantids":"Tứ giác","lyrids":"lời bài hát","eta_aquariids":"Bảo Bình Eta","perseids":"Perseid","orionids":"Orionids","leonids":"Leonids","geminids":"Song Tử","ursids":"Ursids"}},"zh-Hans":{"title":"3D天文台","sun":"太阳","moon":"月亮","aurora":"极光预报","events":"天文事件","elevation":"海拔","illumination":"发光","kp_index":"Kp指数","aurora_low":"低（安静）","aurora_moderate":"中等（高纬度地区）","aurora_high":"高（中纬度）","aurora_storm":"地磁风暴！","today":"今天！","in_days_one":"{days} 天内","in_days_other":"17天内 {days}","reset_view":"重置视图","auto_rotate":"旋转","loading_3d":"正在加载 3D 模型...","webgl_error":"Three.js / WebGL 不可用。安装共享 Three.js 资源。","editor_title":"卡牌名称","editor_sun":"太阳实体","editor_moon":"月亮实体（可选）","editor_aurora":"Aurora / Kp 实体（可选）","editor_kp_demo":"演示 Kp 指数 (0-9)","editor_rotate":"自动旋转场景","editor_events":"显示天文事件","phases":{"new_moon":"新月","waxing_crescent":"打蜡新月形","first_quarter":"第一季度","waxing_gibbous":"打蜡凸凸","full_moon":"满月","waning_gibbous":"渐亏凸月","last_quarter":"上季度","waning_crescent":"渐亏新月"},"events_list":{"march_equinox":"三月春分","june_solstice":"六月至日","september_equinox":"九月春分","december_solstice":"十二月至日","quadrantids":"象限座流星雨","lyrids":"天琴座流星雨","eta_aquariids":"宝瓶座 eta 流星雨","perseids":"英仙座流星雨","orionids":"猎户座流星雨","leonids":"狮子座流星雨","geminids":"双子座流星雨","ursids":"小熊科动物"}},"zh-Hant":{"title":"3D天文台","sun":"太陽","moon":"月亮","aurora":"極光預報","events":"天文事件","elevation":"海拔","illumination":"發光","kp_index":"Kp指數","aurora_low":"低（安靜）","aurora_moderate":"中（高緯度地區）","aurora_high":"高（中緯度）","aurora_storm":"地磁風暴！","today":"今天！","in_days_one":"{days} 天內","in_days_other":"17天內 {days}","reset_view":"重置視圖","auto_rotate":"旋轉","loading_3d":"正在載入 3D 模型...","webgl_error":"Three.js / WebGL 不可用。安裝共用 Three.js 資源。","editor_title":"卡牌名稱","editor_sun":"太陽實體","editor_moon":"月亮實體（可選）","editor_aurora":"Aurora / Kp 實體（可選）","editor_kp_demo":"演示 Kp 指數 (0-9)","editor_rotate":"自動旋轉場景","editor_events":"顯示天文事件","phases":{"new_moon":"新月","waxing_crescent":"打蠟新月形","first_quarter":"第一季","waxing_gibbous":"打蠟凸凸","full_moon":"滿月","waning_gibbous":"漸虧凸月","last_quarter":"上季","waning_crescent":"漸虧新月"},"events_list":{"march_equinox":"三月春分","june_solstice":"六月至日","september_equinox":"九月春分","december_solstice":"十二月至日","quadrantids":"象限座流星雨","lyrids":"天琴座流星雨","eta_aquariids":"寶瓶座 eta 流星雨","perseids":"英仙座流星雨","orionids":"獵戶座流星雨","leonids":"獅子座流星雨","geminids":"雙子座流星雨","ursids":"小熊科動物"}}};
+export function localize(key, lang = "en", params = {}) {
+  const raw = String(lang || "en");
+  const base = raw.split("-")[0];
+  const dict = TRANSLATIONS[raw] || TRANSLATIONS[base] || TRANSLATIONS.en;
+  const resolve = (root) =>
+    key.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), root);
+  let val = resolve(dict);
+  if (val === undefined) val = resolve(TRANSLATIONS.en);
+  if (val === undefined) return key;
+  let str = String(val);
+  for (const [k, v] of Object.entries(params || {})) {
+    str = str.replaceAll(`{${k}}`, String(v));
+  }
+  return str;
+}
+
+export function computeMoonPhase(date = new Date()) {
+  const synodic = 29.53058867;
+  const knownNew = Date.UTC(2000, 0, 6, 18, 14, 0);
+  const daysSince = (date.getTime() - knownNew) / 86400000;
+  const cycle = ((daysSince % synodic) + synodic) % synodic;
+  const fraction = cycle / synodic;
+  const illumination = Math.round(((1 - Math.cos(fraction * 2 * Math.PI)) / 2) * 100);
+  const names = [
+    "new_moon",
+    "waxing_crescent",
+    "first_quarter",
+    "waxing_gibbous",
+    "full_moon",
+    "waning_gibbous",
+    "last_quarter",
+    "waning_crescent",
+  ];
+  const idx = Math.floor(((fraction + 0.0625) % 1) * 8);
+  return { fraction, illumination, phaseKey: names[idx], ageDays: Number(cycle.toFixed(1)) };
+}
+
+export function kpVisibilityKey(kp) {
+  const val = Number(kp) || 0;
+  if (val >= 6) return "aurora_storm";
+  if (val >= 4.5) return "aurora_high";
+  if (val >= 3) return "aurora_moderate";
+  return "aurora_low";
+}
+
+export function computeUpcomingEvents(now = new Date(), limit = 4) {
+  const y = now.getFullYear();
+  const candidates = [
+    { key: "march_equinox", icon: "🌱", date: new Date(y, 2, 20) },
+    { key: "june_solstice", icon: "☀️", date: new Date(y, 5, 21) },
+    { key: "september_equinox", icon: "🍂", date: new Date(y, 8, 22) },
+    { key: "december_solstice", icon: "❄️", date: new Date(y, 11, 21) },
+    { key: "quadrantids", icon: "🌠", date: new Date(y, 0, 3) },
+    { key: "lyrids", icon: "🌠", date: new Date(y, 3, 22) },
+    { key: "eta_aquariids", icon: "🌠", date: new Date(y, 4, 6) },
+    { key: "perseids", icon: "🌠", date: new Date(y, 7, 12) },
+    { key: "orionids", icon: "🌠", date: new Date(y, 9, 21) },
+    { key: "leonids", icon: "🌠", date: new Date(y, 10, 17) },
+    { key: "geminids", icon: "🌠", date: new Date(y, 11, 14) },
+    { key: "ursids", icon: "🌠", date: new Date(y, 11, 22) },
+  ];
+
+  const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return candidates
+    .map((item) => {
+      let dt = item.date;
+      if (dt.getTime() < todayMs) {
+        dt = new Date(y + 1, dt.getMonth(), dt.getDate());
+      }
+      const days = Math.round((dt.getTime() - todayMs) / 86400000);
+      return { ...item, days };
+    })
+    .sort((a, b) => a.days - b.days)
+    .slice(0, limit);
+}
+
+async function ensureThreeJS() {
+  if (window.loadThreeJS) {
+    return window.loadThreeJS();
+  }
+  const candidates = [
+    "/hacsfiles/ha-threejs-resource/threejs-resource.js",
+    "/local/community/ha-threejs-resource/threejs-resource.js",
+  ];
+  for (const url of candidates) {
+    try {
+      const mod = await import(url);
+      if (mod?.loadThreeJS) {
+        return mod.loadThreeJS(new URL(url, window.location.origin).href);
+      }
+    } catch {
+      // try next path
+    }
+  }
+  throw new Error("Shared Three.js Resource not found");
+}
+
+if (typeof window !== "undefined" && typeof HTMLElement !== "undefined") {
+  class Astronomical3DCard extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: "open" });
+      this._config = {
+        title: "",
+        sun_entity: "sun.sun",
+        moon_entity: "",
+        aurora_entity: "",
+        kp_demo: 3.5,
+        auto_rotate: true,
+        show_events: true,
+      };
+      this._hass = null;
+      this._sceneCtx = null;
+      this._animId = null;
+      this._resizeObs = null;
+    }
+
+    static getConfigElement() {
+      return document.createElement("astronomical-3d-card-editor");
+    }
+
+    static getStubConfig() {
+      return {
+        title: "",
+        sun_entity: "sun.sun",
+        moon_entity: "",
+        aurora_entity: "",
+        kp_demo: 3.5,
+        auto_rotate: true,
+        show_events: true,
+      };
+    }
+
+    setConfig(config) {
+      this._config = {
+        title: config?.title ?? "",
+        sun_entity: config?.sun_entity || "sun.sun",
+        moon_entity: config?.moon_entity || "",
+        aurora_entity: config?.aurora_entity || "",
+        kp_demo: Number(config?.kp_demo ?? 3.5),
+        auto_rotate: config?.auto_rotate !== false,
+        show_events: config?.show_events !== false,
+      };
+      this._render();
+    }
+
+    set hass(hass) {
+      const first = !this._hass;
+      this._hass = hass;
+      if (first) {
+        this._render();
+      } else {
+        this._updateTelemetryAndScene();
+      }
+    }
+
+    getCardSize() {
+      return 6;
+    }
+
+    disconnectedCallback() {
+      if (this._animId) cancelAnimationFrame(this._animId);
+      if (this._resizeObs) this._resizeObs.disconnect();
+      if (this._sceneCtx?.renderer) this._sceneCtx.renderer.dispose();
+      this._sceneCtx = null;
+    }
+
+    _getStateData() {
+      const lang = this._hass?.locale?.language || this._hass?.language || "en";
+      const sunState = this._hass?.states?.[this._config.sun_entity];
+      const sunElev = Number(sunState?.attributes?.elevation ?? 25);
+      const sunAz = Number(sunState?.attributes?.azimuth ?? 180);
+
+      let kp = this._config.kp_demo;
+      if (this._config.aurora_entity && this._hass?.states?.[this._config.aurora_entity]) {
+        const parsed = parseFloat(this._hass.states[this._config.aurora_entity].state);
+        if (!Number.isNaN(parsed)) kp = parsed;
+      }
+
+      const moon = computeMoonPhase();
+      return { lang, sunElev, sunAz, kp, moon };
+    }
+
+    _render() {
+      const { lang, sunElev, kp, moon } = this._getStateData();
+      const title = this._config.title || localize("title", lang);
+      const events = computeUpcomingEvents(new Date(), 4);
+      const kpKey = kpVisibilityKey(kp);
+
+      this.shadowRoot.innerHTML = `
+        <style>
+          :host { display: block; }
+          ha-card {
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 20%, #10192b 0%, #070b14 100%);
+            color: #e6edf3;
+            border: 1px solid rgba(255,255,255,0.09);
+          }
+          .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px 8px;
+            gap: 8px;
+          }
+          .title {
+            font-size: 1.05rem;
+            font-weight: 700;
+          }
+          .controls {
+            display: flex;
+            gap: 6px;
+          }
+          button {
+            background: rgba(255,255,255,0.08);
+            color: #e6edf3;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+          }
+          button:hover { background: rgba(65,189,245,0.22); border-color: #41bdf5; }
+          button.active { background: rgba(65,189,245,0.28); border-color: #41bdf5; }
+          .viewport {
+            position: relative;
+            width: 100%;
+            height: 340px;
+          }
+          canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+          }
+          .overlay-msg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #9fb0c7;
+            pointer-events: none;
+          }
+          .telemetry {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            padding: 10px 14px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+          }
+          .stat {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 8px 10px;
+          }
+          .stat-label {
+            font-size: 0.74rem;
+            color: #8b98a9;
+            margin-bottom: 2px;
+          }
+          .stat-val {
+            font-size: 0.88rem;
+            font-weight: 700;
+          }
+          .events-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 14px 14px;
+          }
+          .event-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+          }
+          .event-badge {
+            color: #41bdf5;
+            font-weight: 700;
+          }
+        </style>
+        <ha-card>
+          <div class="header">
+            <span class="title">${title}</span>
+            <div class="controls">
+              <button id="rotateBtn" class="${this._config.auto_rotate ? "active" : ""}">${localize("auto_rotate", lang)}</button>
+              <button id="resetBtn">${localize("reset_view", lang)}</button>
+            </div>
+          </div>
+          <div class="viewport" id="viewport">
+            <div class="overlay-msg" id="overlayMsg">${localize("loading_3d", lang)}</div>
+          </div>
+          <div class="telemetry">
+            <div class="stat">
+              <div class="stat-label">☀️ ${localize("sun", lang)} (${localize("elevation", lang)})</div>
+              <div class="stat-val" id="sunVal">${sunElev.toFixed(1)}°</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">🌙 ${localize("moon", lang)}</div>
+              <div class="stat-val" id="moonVal">${localize(`phases.${moon.phaseKey}`, lang)} (${moon.illumination}%)</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">🌌 ${localize("aurora", lang)} (${localize("kp_index", lang)})</div>
+              <div class="stat-val" id="auroraVal">Kp ${kp.toFixed(1)} • ${localize(kpKey, lang)}</div>
+            </div>
+          </div>
+          ${this._config.show_events ? `
+            <div class="events-row">
+              ${events.map((ev) => {
+                const when = ev.days === 0
+                  ? localize("today", lang)
+                  : localize(ev.days === 1 ? "in_days_one" : "in_days_other", lang, { days: ev.days });
+                return `<span class="event-chip"><span>${ev.icon}</span><span>${localize(`events_list.${ev.key}`, lang)}</span><span class="event-badge">${when}</span></span>`;
+              }).join("")}
+            </div>
+          ` : ""}
+        </ha-card>
+      `;
+
+      this.shadowRoot.getElementById("rotateBtn").addEventListener("click", () => {
+        this._config.auto_rotate = !this._config.auto_rotate;
+        this.shadowRoot.getElementById("rotateBtn").classList.toggle("active", this._config.auto_rotate);
+        if (this._sceneCtx?.controls) {
+          this._sceneCtx.controls.autoRotate = this._config.auto_rotate;
+        }
+      });
+
+      this.shadowRoot.getElementById("resetBtn").addEventListener("click", () => {
+        if (this._sceneCtx) {
+          this._sceneCtx.camera.position.set(0, 3.6, 8.2);
+          this._sceneCtx.controls.target.set(0, 0, 0);
+          this._sceneCtx.controls.update();
+        }
+      });
+
+      this._init3DScene();
+    }
+
+    async _init3DScene() {
+      const viewport = this.shadowRoot.getElementById("viewport");
+      const msgEl = this.shadowRoot.getElementById("overlayMsg");
+      if (!viewport) return;
+
+      try {
+        const THREE = await ensureThreeJS();
+        const width = viewport.clientWidth || 480;
+        const height = viewport.clientHeight || 340;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 200);
+        camera.position.set(0, 3.6, 8.2);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        viewport.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.minDistance = 3.2;
+        controls.maxDistance = 18;
+        controls.autoRotate = this._config.auto_rotate;
+        controls.autoRotateSpeed = 0.45;
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0x283652, 0.75);
+        scene.add(ambient);
+        const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.4);
+        scene.add(sunLight);
+
+        // 3D Starfield
+        const starPositions = new Float32Array(600 * 3);
+        for (let i = 0; i < 600; i++) {
+          const r = 38 + Math.random() * 25;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          starPositions[i * 3 + 1] = r * Math.cos(phi);
+          starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+        const starMat = new THREE.PointsMaterial({ color: 0xe6edf3, size: 0.14, transparent: true, opacity: 0.85 });
+        scene.add(new THREE.Points(starGeo, starMat));
+
+        // Load self-contained GLB models from ./models/
+        const baseUrl = import.meta.url;
+        const loader = new THREE.GLTFLoader();
+
+        const loadBody = async (file, scale, fallbackColor, emissive = false) => {
+          try {
+            const gltf = await loader.loadAsync(new URL(`./models/${file}`, baseUrl).href);
+            const root = gltf.scene;
+            root.scale.setScalar(scale);
+            return root;
+          } catch {
+            const geo = new THREE.SphereGeometry(scale, 32, 24);
+            const mat = emissive
+              ? new THREE.MeshBasicMaterial({ color: fallbackColor })
+              : new THREE.MeshStandardMaterial({ color: fallbackColor, roughness: 0.8 });
+            return new THREE.Mesh(geo, mat);
+          }
+        };
+
+        const [earth, moon, sun] = await Promise.all([
+          loadBody("earth.glb", 1.35, 0x1e6a8c, false),
+          loadBody("moon.glb", 0.38, 0xcfd3dc, false),
+          loadBody("sun.glb", 0.82, 0xffae1a, true),
+        ]);
+
+        // Earth group with axial tilt, atmospheric halo & Aurora Borealis/Australis rings
+        const earthGroup = new THREE.Group();
+        earthGroup.rotation.z = THREE.MathUtils.degToRad(23.4);
+        earthGroup.add(earth);
+
+        const atmoGeo = new THREE.SphereGeometry(1.43, 32, 24);
+        const atmoMat = new THREE.MeshBasicMaterial({
+          color: 0x41bdf5,
+          transparent: true,
+          opacity: 0.16,
+          side: THREE.BackSide,
+          blending: THREE.AdditiveBlending,
+        });
+        earthGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+        const auroraGeo = new THREE.TorusGeometry(0.55, 0.045, 12, 48);
+        const auroraMat = new THREE.MeshBasicMaterial({
+          color: 0x3ddc84,
+          transparent: true,
+          opacity: 0.45,
+          blending: THREE.AdditiveBlending,
+        });
+        const auroraNorth = new THREE.Mesh(auroraGeo, auroraMat);
+        auroraNorth.rotation.x = Math.PI / 2;
+        auroraNorth.position.y = 1.24;
+        const auroraSouth = auroraNorth.clone();
+        auroraSouth.position.y = -1.24;
+        earthGroup.add(auroraNorth, auroraSouth);
+        scene.add(earthGroup);
+
+        // Moon orbit ring & Moon
+        const orbitGeo = new THREE.RingGeometry(3.28, 3.31, 64);
+        const orbitMat = new THREE.MeshBasicMaterial({
+          color: 0x8b98a9,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.25,
+        });
+        const orbitRing = new THREE.Mesh(orbitGeo, orbitMat);
+        orbitRing.rotation.x = Math.PI / 2;
+        scene.add(orbitRing);
+        scene.add(moon);
+
+        // Sun & Corona glow
+        const coronaGeo = new THREE.SphereGeometry(1.05, 24, 18);
+        const coronaMat = new THREE.MeshBasicMaterial({
+          color: 0xff9d2e,
+          transparent: true,
+          opacity: 0.25,
+          blending: THREE.AdditiveBlending,
+        });
+        sun.add(new THREE.Mesh(coronaGeo, coronaMat));
+        scene.add(sun);
+
+        if (msgEl) msgEl.style.display = "none";
+
+        this._sceneCtx = {
+          THREE,
+          scene,
+          camera,
+          renderer,
+          controls,
+          earth,
+          moon,
+          sun,
+          sunLight,
+          auroraMat,
+        };
+        this._updateTelemetryAndScene();
+
+        this._resizeObs = new ResizeObserver(() => {
+          const w = viewport.clientWidth || 480;
+          const h = viewport.clientHeight || 340;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+        this._resizeObs.observe(viewport);
+
+        const animate = () => {
+          this._animId = requestAnimationFrame(animate);
+          earth.rotation.y += 0.0022;
+          sun.rotation.y += 0.0012;
+          controls.update();
+          renderer.render(scene, camera);
+        };
+        animate();
+      } catch (err) {
+        if (msgEl) {
+          const { lang } = this._getStateData();
+          msgEl.textContent = localize("webgl_error", lang);
+        }
+      }
+    }
+
+    _updateTelemetryAndScene() {
+      const { lang, sunElev, sunAz, kp, moon } = this._getStateData();
+      const sunEl = this.shadowRoot.getElementById("sunVal");
+      const moonEl = this.shadowRoot.getElementById("moonVal");
+      const aurEl = this.shadowRoot.getElementById("auroraVal");
+      if (sunEl) sunEl.textContent = `${sunElev.toFixed(1)}°`;
+      if (moonEl) moonEl.textContent = `${localize(`phases.${moon.phaseKey}`, lang)} (${moon.illumination}%)`;
+      if (aurEl) aurEl.textContent = `Kp ${kp.toFixed(1)} • ${localize(kpVisibilityKey(kp), lang)}`;
+
+      if (!this._sceneCtx) return;
+      const { THREE, sun, moon: moonMesh, sunLight, auroraMat } = this._sceneCtx;
+
+      // Position Sun according to azimuth & elevation
+      const azRad = THREE.MathUtils.degToRad(sunAz);
+      const elRad = THREE.MathUtils.degToRad(sunElev);
+      const sunDist = 7.5;
+      const sx = sunDist * Math.cos(elRad) * Math.sin(azRad);
+      const sy = sunDist * Math.sin(elRad);
+      const sz = -sunDist * Math.cos(elRad) * Math.cos(azRad);
+      sun.position.set(sx, sy, sz);
+      sunLight.position.copy(sun.position);
+
+      // Position Moon along its phase angle relative to the Sun
+      const phaseAngle = moon.fraction * Math.PI * 2;
+      const sunFlatAngle = Math.atan2(sz, sx);
+      const moonAngle = sunFlatAngle + phaseAngle;
+      moonMesh.position.set(Math.cos(moonAngle) * 3.3, 0.25 * Math.sin(phaseAngle), Math.sin(moonAngle) * 3.3);
+      moonMesh.lookAt(0, 0, 0);
+
+      // Aurora intensity & color based on Kp index
+      auroraMat.opacity = Math.min(0.95, 0.15 + (kp / 9) * 0.75);
+      auroraMat.color.setHex(kp >= 6 ? 0xff4df0 : kp >= 4 ? 0x3ddc84 : 0x26b884);
+    }
+  }
+
+  class Astronomical3DCardEditor extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: "open" });
+      this._config = {};
+      this._hass = null;
+    }
+
+    set hass(hass) { this._hass = hass; }
+
+    setConfig(config) {
+      this._config = { ...config };
+      this._render();
+    }
+
+    _emit(updated) {
+      this._config = updated;
+      this.dispatchEvent(
+        new CustomEvent("config-changed", {
+          bubbles: true,
+          composed: true,
+          detail: { config: this._config },
+        })
+      );
+    }
+
+    _render() {
+      const lang = this._hass?.locale?.language || this._hass?.language || "en";
+      this.shadowRoot.innerHTML = `
+        <style>
+          .form { display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
+          label { display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; font-weight: 500; }
+          label.inline { flex-direction: row; align-items: center; gap: 8px; }
+          input[type="text"], input[type="number"] {
+            padding: 7px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--divider-color, #ccc);
+            background: var(--card-background-color, transparent);
+            color: var(--primary-text-color);
+          }
+        </style>
+        <div class="form">
+          <label>${localize("editor_title", lang)}<input id="title" type="text" value="${this._config.title || ""}" /></label>
+          <label>${localize("editor_sun", lang)}<input id="sun" type="text" value="${this._config.sun_entity || "sun.sun"}" /></label>
+          <label>${localize("editor_moon", lang)}<input id="moon" type="text" value="${this._config.moon_entity || ""}" /></label>
+          <label>${localize("editor_aurora", lang)}<input id="aurora" type="text" value="${this._config.aurora_entity || ""}" /></label>
+          <label>${localize("editor_kp_demo", lang)}<input id="kp" type="number" min="0" max="9" step="0.5" value="${this._config.kp_demo ?? 3.5}" /></label>
+          <label class="inline"><input id="rotate" type="checkbox" ${this._config.auto_rotate !== false ? "checked" : ""} />${localize("editor_rotate", lang)}</label>
+          <label class="inline"><input id="events" type="checkbox" ${this._config.show_events !== false ? "checked" : ""} />${localize("editor_events", lang)}</label>
+        </div>
+      `;
+
+      this.shadowRoot.getElementById("title").addEventListener("input", (e) => this._emit({ ...this._config, title: e.target.value }));
+      this.shadowRoot.getElementById("sun").addEventListener("change", (e) => this._emit({ ...this._config, sun_entity: e.target.value }));
+      this.shadowRoot.getElementById("moon").addEventListener("change", (e) => this._emit({ ...this._config, moon_entity: e.target.value }));
+      this.shadowRoot.getElementById("aurora").addEventListener("change", (e) => this._emit({ ...this._config, aurora_entity: e.target.value }));
+      this.shadowRoot.getElementById("kp").addEventListener("change", (e) => this._emit({ ...this._config, kp_demo: parseFloat(e.target.value) || 0 }));
+      this.shadowRoot.getElementById("rotate").addEventListener("change", (e) => this._emit({ ...this._config, auto_rotate: e.target.checked }));
+      this.shadowRoot.getElementById("events").addEventListener("change", (e) => this._emit({ ...this._config, show_events: e.target.checked }));
+    }
+  }
+
+  if (!customElements.get("astronomical-3d-card")) {
+    customElements.define("astronomical-3d-card", Astronomical3DCard);
+  }
+  if (!customElements.get("astronomical-3d-card-editor")) {
+    customElements.define("astronomical-3d-card-editor", Astronomical3DCardEditor);
+  }
+
+  window.customCards = window.customCards || [];
+  window.customCards.push({
+    type: "astronomical-3d-card",
+    name: "3D Astronomical Observatory",
+    description: "Interactive Three.js 3D Sun, Moon & Earth observatory with Aurora Kp forecast and astronomical events.",
+  });
+  console.info(`%c ASTRONOMICAL-3D-CARD %c v${CARD_VERSION} `, "background:#049ef4;color:#fff;font-weight:700", "background:#1a222d;color:#fff");
+}
