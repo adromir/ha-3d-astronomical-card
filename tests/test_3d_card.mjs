@@ -5,8 +5,11 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  CONSTELLATIONS_3D,
   computeMoonPhase,
+  computePlanetPositions,
   computeUpcomingEvents,
+  equatorialToCartesian,
   kpVisibilityKey,
   localize,
 } from "../astronomical-3d-card.js";
@@ -45,5 +48,18 @@ test("localize resolves German, English, and singular/plural params", () => {
   assert.equal(localize("sun", "de"), "Sonne");
   assert.equal(localize("in_days_one", "de", { days: 1 }), "in 1 Tag");
   assert.equal(localize("in_days_other", "de", { days: 17 }), "in 17 Tagen");
+  assert.equal(localize("planets.saturn", "de"), "Saturn");
+  assert.equal(localize("constellations.ursa_major", "de"), "Großer Bär");
   assert.equal(localize("sun", "unknown-lang"), "Sun");
+});
+
+test("3D constellations and planet positions compute valid coordinates", () => {
+  assert.ok(CONSTELLATIONS_3D.length >= 8);
+  const pt = equatorialToCartesian(6.0, 0.0, 26);
+  assert.ok(Math.abs(Math.hypot(pt.x, pt.y, pt.z) - 26) < 0.01);
+
+  const planets = computePlanetPositions(new Date("2026-12-07T00:00:00Z"));
+  assert.equal(planets.length, 5);
+  const saturn = planets.find((p) => p.key === "saturn");
+  assert.ok(saturn && saturn.hasRings);
 });
