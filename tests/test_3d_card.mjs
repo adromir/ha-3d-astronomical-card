@@ -11,6 +11,7 @@ import {
   computeUpcomingEvents,
   equatorialToCartesian,
   kpVisibilityKey,
+  latLonToGlobePoint,
   localize,
 } from "../astronomical-3d-card.js";
 
@@ -66,4 +67,9 @@ test("3D constellations and planet positions compute valid coordinates", () => {
   assert.ok(venus && venus.orbitR < 7.5, "Venus orbits inside Earth distance");
   assert.ok(mars && mars.orbitR > 7.5, "Mars orbits outside Earth distance");
   assert.ok(saturn && saturn.hasRings);
+
+  const np = latLonToGlobePoint(90, 0, 1.02);
+  assert.ok(Math.abs(np.y - 1.02) < 0.001 && Math.abs(np.x) < 0.001);
+  const eq = latLonToGlobePoint(0, 0, 1.02);
+  assert.ok(Math.abs(eq.x - 1.02) < 0.001 && Math.abs(eq.y) < 0.001);
 });
