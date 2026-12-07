@@ -55,7 +55,7 @@ test("localize resolves German, English, and singular/plural params", () => {
 });
 
 test("3D constellations and planet positions compute valid coordinates", () => {
-  assert.ok(CONSTELLATIONS_3D.length >= 16);
+  assert.ok(CONSTELLATIONS_3D.length >= 25);
   const pt = equatorialToCartesian(6.0, 0.0, 26);
   assert.ok(Math.abs(Math.hypot(pt.x, pt.y, pt.z) - 26) < 0.01);
 
