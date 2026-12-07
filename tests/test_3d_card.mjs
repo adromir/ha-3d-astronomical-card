@@ -60,6 +60,10 @@ test("3D constellations and planet positions compute valid coordinates", () => {
 
   const planets = computePlanetPositions(new Date("2026-12-07T00:00:00Z"));
   assert.equal(planets.length, 5);
+  const venus = planets.find((p) => p.key === "venus");
+  const mars = planets.find((p) => p.key === "mars");
   const saturn = planets.find((p) => p.key === "saturn");
+  assert.ok(venus && venus.orbitR < 7.5, "Venus orbits inside Earth distance");
+  assert.ok(mars && mars.orbitR > 7.5, "Mars orbits outside Earth distance");
   assert.ok(saturn && saturn.hasRings);
 });
