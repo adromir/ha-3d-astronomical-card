@@ -400,18 +400,25 @@ if (typeof window !== "undefined" && typeof HTMLElement !== "undefined") {
         const loader = new THREE.GLTFLoader();
 
         const loadBody = async (file, scale, fallbackColor, emissive = false) => {
-          try {
-            const gltf = await loader.loadAsync(new URL(`./models/${file}`, baseUrl).href);
-            const root = gltf.scene;
-            root.scale.setScalar(scale);
-            return root;
-          } catch {
-            const geo = new THREE.SphereGeometry(scale, 32, 24);
-            const mat = emissive
-              ? new THREE.MeshBasicMaterial({ color: fallbackColor })
-              : new THREE.MeshStandardMaterial({ color: fallbackColor, roughness: 0.8 });
-            return new THREE.Mesh(geo, mat);
+          const urls = [
+            new URL(`./models/${file}`, baseUrl).href,
+            `https://cdn.jsdelivr.net/gh/adromir/ha-3d-astronomical-card@main/models/${file}`,
+          ];
+          for (const url of urls) {
+            try {
+              const gltf = await loader.loadAsync(url);
+              const root = gltf.scene;
+              root.scale.setScalar(scale);
+              return root;
+            } catch {
+              // try next source
+            }
           }
+          const geo = new THREE.SphereGeometry(scale, 32, 24);
+          const mat = emissive
+            ? new THREE.MeshBasicMaterial({ color: fallbackColor })
+            : new THREE.MeshStandardMaterial({ color: fallbackColor, roughness: 0.8 });
+          return new THREE.Mesh(geo, mat);
         };
 
         const [earth, moon, sun] = await Promise.all([
